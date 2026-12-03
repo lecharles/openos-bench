@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 # 1. find a completed but unscored run dir
 RUN=$(find runs -maxdepth 1 -type d -name 'run-*' ! -name 'harness-*' ! -name 'run-02-*' | sort | while read d; do
   [ -f "$d/server.js" ] && [ ! -f "$d/harness-report.json" ] && echo "$d" && break
-done)
+done) || true
 [ -z "$RUN" ] && { echo "nothing new to score"; exit 0; }
 
 # 2. if the build session is still alive, skip until it ends
