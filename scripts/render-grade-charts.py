@@ -190,4 +190,49 @@ ax.spines["bottom"].set_color("#aaaaaa")
 f.savefig(os.path.join(ROOT, "charts", "by-category.png"), bbox_inches="tight")
 plt.close(f)
 
-print(f"rendered {n} cards + board.png + leaderboard.png + by-category.png")
+# --- index: AA Omniscience-style single-metric bars -------------------------
+# Descending bars, provider colors, value on top, rotated model labels,
+# provider legend chips underneath - matches the AA index screenshot style.
+f, ax = plt.subplots(figsize=(11, 6.0), dpi=150)
+f.patch.set_facecolor("#ffffff")
+ax.set_facecolor("#ffffff")
+order = sorted(RUNS, key=lambda r: -r["struct"])
+vals = [r["struct"] for r in order]
+cols = [r["color"] for r in order]
+ax.bar(range(len(order)), vals, width=0.72, color=cols, edgecolor="none", zorder=3)
+for i, r in enumerate(order):
+    ax.text(i, r["struct"] + 2.5, str(r["struct"]), ha="center", va="bottom",
+            fontsize=11, fontweight="bold", color="#111111")
+ax.set_xticks(range(len(order)))
+ax.set_xticklabels([f'{r["model"]}  ({r["id"].split("-")[1]})' for r in order],
+                   fontsize=8.5, rotation=90)
+ax.set_ylim(0, 118)
+ax.set_yticks([0, 25, 50, 75, 100])
+ax.tick_params(axis="x", pad=2)
+ax.grid(axis="y", color="#dddddd", lw=0.7, zorder=0)
+for s in ("top", "right", "left"):
+    ax.spines[s].set_visible(False)
+ax.spines["bottom"].set_color("#aaaaaa")
+f.text(0.012, 0.985, "OpenOS Bench Struct Index",
+       fontsize=14, fontweight="bold", color="#111111", va="top")
+f.text(0.012, 0.935, "Higher is better. The index measures how much of the frozen task a model\n"
+       "completed at the structural tier (provisional /100 over the 75-pt measurable axes).\n"
+       "Bars colored by provider lab - see legend below.",
+       fontsize=9.5, color="#555555", va="top")
+f.text(0.988, 0.985, "Artificial-Analysis-style index - OpenOS Bench", fontsize=8.5,
+       color="#999999", ha="right", va="top")
+# provider legend chips (below the rotated labels)
+providers = []
+for r in order:
+    if r["provider"] not in [p[0] for p in providers]:
+        providers.append((r["provider"], r["color"]))
+import matplotlib.patches as mpatches
+handles = [mpatches.Patch(color=c, label=p) for p, c in providers]
+ax_leg = f.add_axes([0.012, 0.005, 0.976, 0.03]); ax_leg.axis("off")
+ax_leg.legend(handles=handles, loc="center", ncol=len(handles), frameon=False,
+              fontsize=8.5, handlelength=1.1, handleheight=1.1, columnspacing=1.4)
+f.subplots_adjust(bottom=0.34, top=0.88)
+f.savefig(os.path.join(ROOT, "charts", "struct-index.png"), bbox_inches="tight")
+plt.close(f)
+
+print(f"rendered {n} cards + board.png + leaderboard.png + by-category.png + struct-index.png")

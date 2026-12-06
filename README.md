@@ -24,6 +24,10 @@ One chart across the whole board - grade per task category, one line per model, 
 
 ![OpenOS Bench grade by task category](charts/by-category.png)
 
+Headline index, Omniscience-Index style - one bar per run, sorted, colored by provider lab:
+
+![OpenOS Bench Struct Index](charts/struct-index.png)
+
 Rolling leaderboard (published struct score, higher is better):
 
 ![OpenOS Bench leaderboard](charts/leaderboard.png)
