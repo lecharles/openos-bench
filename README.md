@@ -95,7 +95,7 @@ node server.js            # serves the desktop (default port 3080)
 | 01  | Kimi K3    | 2026-07| 21/21     | 15/15       | ✅      | 84/100 (operator, provisional) | baseline; 16/16 hard reqs |
 | 02  | GLM-5.3    | 2026-11| 21/21*    | 16 apps     | ✅      | 75/100 (agent prov.) | neutral harness 7/8 (88%); walkthrough can override |
 | 03  | Qwen3.8-Max| 2026-11| 50/50*    | 15+3 apps   | ✅      | not yet walked | struct 72/100 (struct); neutral harness 7/8 (88%); no Launchpad - the one real structural loss |
-| 04  | MiniMax-M3 | 2026-11| 17 apps   | 28/28*      | ✅      | not yet walked | struct **100/100 (struct, provisional)**; neutral harness **8/8 (100%)** - first clean sweep; 1 × ~65 min |
+| 04  | MiniMax-M3 | 2026-11| 17 apps   | 28/28*      | ✅      | not yet walked | struct **100/100 (struct, provisional) - CHALLENGED by [instrument audit 2026-12-06](docs/instrument-audit-2026-12-06.md)**; neutral harness **8/8 (100%)** - first clean sweep; 1 × ~65 min |
 | 08  | Kimi-K2.7-Code | 2026-11| 15 apps*  | 4/9 click-steps red | layout-only | not yet walked | struct 64/100 (struct, provisional); neutral harness 7/8 (88%); pre-K3 control; fired on K3.1's slot via map-grep bug (fixed), 1 × ~16 min |
 | 05  | **Kimi K3.1** | 2026-11| 12/13 dock-click + 14 apps self | spotlight/launchpad/menu green, drag probe red | layout-only | not yet walked | struct **88/100 (struct, provisional)**; neutral harness **8/8 (100%)** - clears K3 baseline in one session; 1 × ~70 min |
 | 06  | DeepSeek-V4.1-Flash | 2026-11| apps open, thin depth | 3 interaction reds (spotlight/launch/launchpad) | layout-only | not yet walked | struct 72/100 (struct, provisional); neutral harness 8/8 (100%) - widest harness-vs-clickpath split on board; 1 × ~72 min |
@@ -105,7 +105,7 @@ Run-02 story: [docs/runs/run-02-glm-5.3.md](docs/runs/run-02-glm-5.3.md) · Run-
 
 *Nov 19 numbering note (resolved 11-26 by operator): train-state Qwen owns run-03; the DeepSeek-V4.1-Flash early run was renumbered to run 06 and published. Prior rolling boards: [run-08](docs/comparisons/run-08-rolling-leaderboard.md).*
 
-Grading rubric: [docs/HUMAN_EVAL_RUBRIC.md](docs/HUMAN_EVAL_RUBRIC.md) · Demo & human-pass click path: [docs/DEMO.md](docs/DEMO.md)
+Instrument audit (why 100 is hard): [docs/instrument-audit-2026-12-06.md](docs/instrument-audit-2026-12-06.md) · Grading rubric: [docs/HUMAN_EVAL_RUBRIC.md](docs/HUMAN_EVAL_RUBRIC.md) · Demo & human-pass click path: [docs/DEMO.md](docs/DEMO.md)
 
 The bench fills nightly: GLM-5.3 (done, run-02), Qwen3.8-Max (done, run-03), MiniMax-M3 (done, run-04), MiMo-v2.5-Pro, Kimi-K2.7-Code, LongCat-2.0, Hunyuan hy4-preview, plus December wildcards. Full schedule and scoring plan in [ROADMAP.md](ROADMAP.md).
 

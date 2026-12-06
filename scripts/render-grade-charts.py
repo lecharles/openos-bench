@@ -62,7 +62,7 @@ def card(run, ax=None, compact=False):
                     fontsize=11 if compact else 13, fontweight="bold")
 
     tag = " (legacy)" if run.get("legacy") else ""
-    title = f'{run["model"]}  -  struct {run["struct"]}/100{tag}'
+    title = f'{run["model"]}  -  struct {run["struct"]}/100{tag}{"  (challenged)" if run.get("challenged") else ""}'
     sub = f'OpenOS Bench  -  {run["provider"]}  -  {run["id"]}'
     ax.set_title(title if not compact else title,
                  fontsize=10 if compact else 13, fontweight="bold", pad=18 if compact else 22)
@@ -172,7 +172,7 @@ for i in range(1, len(ys)):
 for (run, pts, col), ly in zip(series_sorted, ys):
     if abs(ly - pts[-1]) > 1.5:
         ax.plot([xs[-1] + 0.06, xs[-1] + 0.12], [pts[-1], ly], color=col, lw=0.8, alpha=0.55, zorder=2)
-    ax.text(xs[-1] + 0.16, ly, f'{run["model"]}  ({run["struct"]})',
+    ax.text(xs[-1] + 0.16, ly, f'{run["model"]}  ({run["struct"]}){"  CHALLENGED" if run.get("challenged") else ""}',
             fontsize=10, fontweight="bold", color=col, va="center", zorder=4)
 f.text(0.012, 0.985, "OpenOS Bench - all published results\nTier-1 struct axes, normalized 0-100 - "
        "last column = published struct /100\nAgent/VPS apps pending vision tier for every run - excluded",
@@ -201,7 +201,7 @@ vals = [r["struct"] for r in order]
 cols = [r["color"] for r in order]
 ax.bar(range(len(order)), vals, width=0.72, color=cols, edgecolor="none", zorder=3)
 for i, r in enumerate(order):
-    ax.text(i, r["struct"] + 2.5, str(r["struct"]), ha="center", va="bottom",
+    ax.text(i, r["struct"] + 2.5, str(r["struct"]) + ("*" if r.get("challenged") else ""), ha="center", va="bottom",
             fontsize=11, fontweight="bold", color="#111111")
 ax.set_xticks(range(len(order)))
 ax.set_xticklabels([f'{r["model"]}  ({r["id"].split("-")[1]})' for r in order],
@@ -217,7 +217,8 @@ f.text(0.012, 0.985, "OpenOS Bench Struct Index",
        fontsize=14, fontweight="bold", color="#111111", va="top")
 f.text(0.012, 0.935, "Higher is better. The index measures how much of the frozen task a model\n"
        "completed at the structural tier (provisional /100 over the 75-pt measurable axes).\n"
-       "Bars colored by provider lab - see legend below.",
+       "Bars colored by provider lab - see legend below.  * = score challenged by instrument audit\n"
+       "2026-12-06 (docs/instrument-audit-2026-12-06.md) - pending hardened-v2 re-score.",
        fontsize=9.5, color="#555555", va="top")
 f.text(0.988, 0.985, "Artificial-Analysis-style index - OpenOS Bench", fontsize=8.5,
        color="#999999", ha="right", va="top")
