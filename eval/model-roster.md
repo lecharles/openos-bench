@@ -20,7 +20,8 @@ One row per model, run # = build order. Status: `done` / `building` / `queued` /
 | 11 | Qwen3.8-27B | Alibaba | Aug 5 (~6.9M DLs) | Nov 26 | queued | | | |
 | 12 | omen-alpha | (key listing) | Nov wildcard | Nov 27 | queued | | | |
 | 13 | **Amazon Ergo 1.0** | Amazon (FMR) | announced Dec 4 2026 (re:Invent); open weights live HF `Amazon-FMR/Ergo` (1.1T MoE, 55B active, permissive Amazon Ergo license); Bedrock GA $1/$3 per M; OpenRouter `amazon/ergo-1.0` listed Dec 4 | Dec 5 (next wildcard slot; verify routable id at slot time — too big to self-host, API-only run) | queued | | | |
-| 14+ | wildcards: qwen4-max, step-5-preview, Nemotron-550B (availability check), Dec drops | various | rolling | daily | queued | | | |
+| 14 | **Recursive Flint v1.1** | Recursive Superintelligence (US, Richard Socher) | Oct 18 2026; Apache 2.0 open weights HF `recursivesi/flint-v1.1` (40B MoE / 2.5B active, 512k ctx, local-first agentic coding; SOTA claims <50B MoE on SWE-Bench Pro v2 / Terminal-Bench 2.1 / SWE-Bench Verified); verified Dec 6: LIVE + chat-probe OK on Vercel AI Gateway `recursive/flint-v1.1`; not yet in OpenCode Go | Dec 8 (first Vercel-gateway-provider run; add `Flint=recursive/flint-v1.1` + gateway base-url branch to model-ids.map/train.sh at slot; shares API-only path w/ run-13) | queued | | | |
+| 15+ | wildcards: qwen4-max, step-5-preview, Nemotron-550B (availability check), Dec drops | various | rolling | daily | queued | | | |
 
 Excluded: GLM-5.3-Vision (tooling mismatch), GLM-Titanium-Preview (too large), Qwen3.8 - no such id, MiniMax-M3-base (no instruct tuning), DeepSeek-R1 (reasoner pre-OS-era) + the retired Nov 18 first-pass model names (superseded by HF re-scan).
 

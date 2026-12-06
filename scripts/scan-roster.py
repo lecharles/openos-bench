@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Weekly roster scan: notable open-weight text-gen releases since the K3 baseline.
+"""Roster scan (Sun+Wed): notable open-weight text-gen releases + provider-listing diffs.
 Writes docs/roster-scans/<date>.md. Criterion: createdAt >= BASELINE (2026-07-01),
-downloads >= MIN_DL, org in the major-lab list or the name matches a known family."""
+downloads >= MIN_DL, org in the major-lab list or the name matches a known family.
+Also diffs the Vercel AI Gateway model listing and the OpenCode Go cached listing
+against baselines in eval/ (gateway-models.txt, opencode-models.txt) and reports
+NEW model ids since the last scan, then rewrites the baselines."""
 import json, re, sys, urllib.request, datetime, os
 
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BASELINE = "2026-07-01"
 MIN_DL = 10000
 ORGS = ["deepseek-ai","Qwen","zai-org","mistralai","meta-llama","google","moonshotai",
         "MiniMaxAI","xai-org","openbmb","nvidia","tencent","XiaomiMiMo","Meituan",
-        "stepfun-ai","microsoft","internlm"]
+        "stepfun-ai","microsoft","internlm","recursivesi","Amazon-FMR","amazon","ibm-granite"]
 
 def fetch(org):
     url = (f"https://huggingface.co/api/models?author={org}"
@@ -31,13 +35,52 @@ for org in ORGS:
             if b not in rows or m["downloads"] > rows[b]["dl"]:
                 rows[b] = {"id": m["id"], "ca": ca, "dl": m["downloads"]}
 
+def diff_listing(name, get_ids, baseline_path):
+    """Return (new_ids, total_now) and persist the new baseline."""
+    try:
+        now = sorted(get_ids())
+    except Exception as e:
+        return (["<fetch failed: %s>" % e], None)
+    old = set()
+    if os.path.exists(baseline_path):
+        old = set(l.strip() for l in open(baseline_path) if l.strip())
+    new = [i for i in now if i not in old] if old else []
+    with open(baseline_path, "w") as f:
+        f.write("\n".join(now) + "\n")
+    return (new, len(now))
+
+def gateway_ids():
+    req = urllib.request.Request("https://ai-gateway.vercel.sh/v1/models",
+                                 headers={"User-Agent": "openos-bench-roster/1"})
+    d = json.load(urllib.request.urlopen(req, timeout=30))
+    return [m["id"] for m in d["data"]]
+
+def opencode_ids():
+    p = os.path.expanduser("~/.cache/opencode/models.json")
+    if not os.path.exists(p):
+        return []
+    return sorted(json.load(open(p)).keys())
+
+gn, gt = diff_listing("gateway", gateway_ids, os.path.join(ROOT, "eval", "gateway-models.txt"))
+on, ot = diff_listing("opencode", opencode_ids, os.path.join(ROOT, "eval", "opencode-models.txt"))
+
 today = datetime.date.today().isoformat()
-out = os.path.join(os.path.dirname(__file__), "..", "docs", "roster-scans", today + ".md")
+out = os.path.join(ROOT, "docs", "roster-scans", today + ".md")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 with open(out, "w") as f:
     f.write(f"# Roster scan {today}\n\nCriterion: text-generation weights created on/after {BASELINE} (the K3 baseline month), >= {MIN_DL} downloads.\n\n")
     f.write("| Model | Released | Downloads |\n|---|---|---|\n")
     for r in sorted(rows.values(), key=lambda r: -r["dl"]):
         f.write(f"| {r['id']} | {r['ca']} | {r['dl']:,} |\n")
-    f.write("\nNew entries here are candidates for the next free wildcard slot; see MODELS.md for tiering.\n")
-print(f"wrote {out} ({len(rows)} models)")
+    f.write(f"\n## Vercel AI Gateway diff ({gt} ids total)\n\nNew since last scan:\n\n")
+    for i in gn[:60]:
+        f.write(f"- `{i}`\n")
+    if not gn:
+        f.write("- (none)\n")
+    f.write(f"\n## OpenCode Go cache diff ({ot} ids total)\n\nNew since last scan:\n\n")
+    for i in on[:60]:
+        f.write(f"- `{i}`\n")
+    if not on:
+        f.write("- (none)\n")
+    f.write("\nNew entries here are candidates for the next free wildcard slot; see the roster for tiering.\n")
+print(f"wrote {out} ({len(rows)} models; gateway new={len(gn)}; opencode new={len(on)})")
