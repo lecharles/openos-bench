@@ -14,6 +14,18 @@ Same task since July 2026. New open-weight model every night. Daily evidence in 
 
 Full evidence gallery (11 states), grading rubric and scorecard: [docs/runs/run-01-kimi-k3.md](docs/runs/run-01-kimi-k3.md). Want to judge it yourself? The 3-minute click path is [docs/DEMO.md](docs/DEMO.md).
 
+## Grade charts
+
+Per-model category histograms (Visual Fidelity / App Functionality / Agent-VPS Apps / Perf & Persistence), Artificial-Analysis style - one card per run page, the whole board here:
+
+![OpenOS Bench board](charts/board.png)
+
+Rolling leaderboard (published struct score, higher is better):
+
+![OpenOS Bench leaderboard](charts/leaderboard.png)
+
+Data: `charts/category-grades.json` - regenerate with `python3 scripts/render-grade-charts.py`.
+
 Same task, new model, every time. The task: build a macOS-class desktop that runs in the browser on a Linux server - Finder, Dock, Spotlight, Launchpad, windows with the animations that make macOS feel like macOS, and a suite of working apps (Mail, Calendar, Chat, Notes, Weather, Preview, Terminal, and GUI panels for AI coding agents). Score it with automated end-to-end probes plus a human pass. Collect the screenshots. Repeat whenever a notable new model ships.
 
 ## Why

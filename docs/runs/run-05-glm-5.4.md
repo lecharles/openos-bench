@@ -19,6 +19,13 @@
 
 **Probe-flake caveat (diff rule):** the K3.1 Nov 27 reval proved `6-spotlight-launch` flaps on clean boots; this row is a single boot, so the spotlight-launch (and possibly Launchpad) red carries the same flake risk. Published struct follows the instrument as measured; a two-boot reval can revise per the band rule.
 
+
+## Category grades
+
+![GLM-5.4 category grades](../../charts/cards/run-05-glm-5.4.png)
+
+*Axes normalized 0-100 (Tier-1 struct); Agent/VPS apps awaits the vision-tier pass. Full board: [charts/board.png](../../charts/board.png).*
+
 ## Board position
 
 76 slots **between K3 (80, legacy, 3 overnight sessions) and the 72 tier (GLM-5.3 / Qwen3.8-Max / DeepSeek-V4.1-Flash)** - rank 4 on the rolling board. Headline for the Z.ai lineage: **GLM-5.3 → GLM-5.4 is +4 struct and 7/8 → 8/8 harness at essentially the same budget** (~80 → ~86 min). It is the first sibling-run to decouple "harness-clean" from "72-tier geometry": DeepSeek-V4.1-Flash also swept 8/8 but at 72 with *three* interaction reds (toggle, launch, launchpad); GLM-5.4 keeps spotlight-toggle+overlay+focus fully green and loses only the two launch-response probes - same published score band gap to K3.1 (88) but a visibly better interaction shape than the DS datapoint at 72.

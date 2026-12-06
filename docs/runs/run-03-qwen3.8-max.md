@@ -19,6 +19,13 @@
 
 Adapter config used: `eval/harness-configs/<run>.json` (selector translation only)
 
+
+## Category grades
+
+![Qwen3.8-Max category grades](../../charts/cards/run-03-qwen3.8-max.png)
+
+*Axes normalized 0-100 (Tier-1 struct); Agent/VPS apps awaits the vision-tier pass. Full board: [charts/board.png](../../charts/board.png).*
+
 ## Screenshots
 
 boot / apps-open / spotlight / after-reload from `screenshots/run-NN-<model>/`

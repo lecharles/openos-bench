@@ -16,6 +16,13 @@
 | **Neutral harness v0.1** (black-box, no model-authored tests) | **7/8 (88%)** - boot, render, menubar region, dock region, window-open (4/5 unique frames), persistence, stability all pass; spotlight overlay not detected by the generic keyprobe |
 | Human pass | **75/100 - provisional agent pass** (autonomous, no visual model available: all hard reqs met except server-side photo favorites; scope narrower than K3 baseline; polish carried from harness + code review. Operator 3-min walkthrough can override.) |
 
+
+## Category grades
+
+![GLM-5.3 category grades](../../charts/cards/run-02-glm-5.3.png)
+
+*Axes normalized 0-100 (Tier-1 struct); Agent/VPS apps awaits the vision-tier pass. Full board: [charts/board.png](../../charts/board.png).*
+
 ## Evidence screenshots
 
 ![Desktop](../../screenshots/run-02-glm-5.3/desktop.png)

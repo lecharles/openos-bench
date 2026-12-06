@@ -9,6 +9,13 @@
 
 The Nov 25 05:00 train slot was **Kimi K3.1 (row 05)**. `scripts/train.sh` resolved the map key by unanchored prefix grep: "Kimi K3.1" → `^Kimi` matched `Kimi-K2.7-Code` before `Kimi` in `model-ids.map`, so the worker built with **K2.7-Code**. The overnight commit and the round dir were labeled run-05/K3.1 in error. This page scores what was *actually built*: it publishes as **run 08** (K2.7-Code's own roster row), the artifacts are renamed `run-08-kimi-k2.7-code`, and row 05 (K3.1) stays queued for a clean re-run. The grep is fixed (exact-match-first, `=`-anchored, abort-on-ambiguous). Same incident, better data: the bench now has its Jun-era Moonshot control measured one session deep.
 
+
+## Category grades
+
+![Kimi-K2.7-Code category grades](../../charts/cards/run-08-kimi-k2.7-code.png)
+
+*Axes normalized 0-100 (Tier-1 struct); Agent/VPS apps awaits the vision-tier pass. Full board: [charts/board.png](../../charts/board.png).*
+
 ## Score
 
 | Metric | Result | Tier |

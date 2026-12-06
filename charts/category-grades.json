@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "source": "Tier-1 struct click-path axes (eval/harness/results/*/evaluator.json) + published struct scores from docs/runs/*.md; agent/vps-apps axis is vision-tier pending for every run",
+    "scale": "axes stored as score5/5, rendered normalized to 0-100; struct is the published /100 headline",
+    "updated": "2026-12-06"
+  },
+  "runs": [
+    { "id": "run-01-kimi-k3",        "doc": "run-01-kimi-k3.md",        "model": "Kimi K3",              "provider": "Moonshot",  "color": "#1a1a1a", "struct": 80, "legacy": true,   "axes": { "vf": 5, "af": 3, "agent": null, "pp": 4 } },
+    { "id": "run-02-glm-5.3",        "doc": "run-02-glm-5.3.md",        "model": "GLM-5.3",              "provider": "Z.ai",      "color": "#7b2fbf", "struct": 72, "legacy": false,  "axes": { "vf": 4, "af": 3, "agent": null, "pp": 4 } },
+    { "id": "run-03-qwen3.8-max",    "doc": "run-03-qwen3.8-max.md",    "model": "Qwen3.8-Max",          "provider": "Alibaba",   "color": "#2563eb", "struct": 72, "legacy": false,  "axes": { "vf": 4, "af": 3, "agent": null, "pp": 4 } },
+    { "id": "run-04-minimax-m3",     "doc": "run-04-minimax-m3.md",     "model": "MiniMax-M3",           "provider": "MiniMax",   "color": "#e0453a", "struct": 100, "legacy": false, "axes": { "vf": 5, "af": 5, "agent": null, "pp": 5 } },
+    { "id": "run-05-kimi-k3.1",      "doc": "run-05-kimi-k3.1.md",      "model": "Kimi K3.1",            "provider": "Moonshot",  "color": "#1a1a1a", "struct": 88, "legacy": false,  "axes": { "vf": 5, "af": 4, "agent": null, "pp": 4 } },
+    { "id": "run-05-glm-5.4",        "doc": "run-05-glm-5.4.md",        "model": "GLM-5.4",              "provider": "Z.ai",      "color": "#7b2fbf", "struct": 76, "legacy": false,  "axes": { "vf": 4, "af": 3, "agent": null, "pp": 5 } },
+    { "id": "run-06-deepseek",       "doc": "run-06-deepseek-v4.1-flash.md", "model": "DeepSeek-V4.1-Flash", "provider": "DeepSeek", "color": "#38bdf8", "struct": 72, "legacy": false, "axes": { "vf": 4, "af": 3, "agent": null, "pp": 4 } },
+    { "id": "run-08-kimi-k2.7-code", "doc": "run-08-kimi-k2.7-code.md", "model": "Kimi-K2.7-Code",       "provider": "Moonshot",  "color": "#1a1a1a", "struct": 64, "legacy": false,  "axes": { "vf": 3, "af": 3, "agent": null, "pp": 4 } }
+  ],
+  "categories": [
+    { "key": "vf",    "label": "Visual\nFidelity",      "weight": 30, "color": "#d2a24c" },
+    { "key": "af",    "label": "App\nFunctionality",    "weight": 30, "color": "#7b2fbf" },
+    { "key": "agent", "label": "Agent/VPS\nApps",       "weight": 25, "color": "#c8c8c8" },
+    { "key": "pp",    "label": "Perf &\nPersistence",   "weight": 15, "color": "#2e9e5b" }
+  ]
+}

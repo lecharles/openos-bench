@@ -15,6 +15,13 @@
 | Security | allow-list enforced on `/etc/*` probes (live re-check on serve) | T1 |
 | Human/operator pass | not yet walked | T3 pending |
 
+
+## Category grades
+
+![DeepSeek-V4.1-Flash category grades](../../charts/cards/run-06-deepseek-v4.1-flash.png)
+
+*Axes normalized 0-100 (Tier-1 struct); Agent/VPS apps awaits the vision-tier pass. Full board: [charts/board.png](../../charts/board.png).*
+
 ## Board position
 
 72 places DeepSeek-V4.1-Flash at **3= with GLM-5.3 and Qwen3.8-Max** - the "depth-or-breadth, one session" tier - below K3.1 (88) and K3 (80), above the K2.7 control (64). Notable split from its tier-mates: it clears the neutral harness 8/8 while both 72-peers missed on the two probe artifacts, and its struct is identical - the instrument gap between harness-clean and interaction-deep is what the vision/operator tiers will need to separate.

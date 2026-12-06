@@ -19,6 +19,13 @@
 
 Provisional 100 excludes agent/VPS-apps (25) and full visual fidelity (15/30) - vision tier pending infra; the label travels with the number.
 
+
+## Category grades
+
+![MiniMax-M3 category grades](../../charts/cards/run-04-minimax-m3.png)
+
+*Axes normalized 0-100 (Tier-1 struct); Agent/VPS apps awaits the vision-tier pass. Full board: [charts/board.png](../../charts/board.png).*
+
 ## Evidence screenshots
 
 Model-authored captures (state-labeled; frame-hash confirmation awaits vision tier):

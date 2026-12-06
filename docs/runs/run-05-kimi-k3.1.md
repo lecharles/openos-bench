@@ -19,6 +19,13 @@
 
 **Publish-cron independent confirmation (Nov 27, 17:04 PT):** both Tier-1 instruments re-run fresh on a loopback boot of the same rundir (port 3105) - neutral harness **8/8 (100%)** and click-path **88/100 (struct, prov.)**, matching the published numbers exactly; reds reproduced identically (drag `moved: false`, typed-text `survived: false`; boot 4,758 ms / 916 nodes). No score change, kept as a repeatability datapoint per the diff-note rule.
 
+
+## Category grades
+
+![Kimi K3.1 category grades](../../charts/cards/run-05-kimi-k3.1.png)
+
+*Axes normalized 0-100 (Tier-1 struct); Agent/VPS apps awaits the vision-tier pass. Full board: [charts/board.png](../../charts/board.png).*
+
 ## Lineage verdict - the hypothesis this slot existed to test
 
 Run-05 was queued to answer one question: *does the K2.7 → K3 → K3.1 lineage improve per-session, or was K3's 80 just three overnight sessions of scope?*

@@ -33,6 +33,9 @@ cp "$RUN/boot.png" "$RUN/apps-open.png" "$RUN/after-reload.png" "screenshots/$MO
 sed -e "s/Run NN - <Model> (<date>)/$(echo "$MODEL" | sed 's/run-00-/# Run 00: /;s/-/ /g') (auto-scored)/" docs/runs/TEMPLATE.md > "docs/runs/$MODEL.md" 2>/dev/null || true
 sed -i 's#127.0.0.1:3082#local-port#g' "$RUN/harness-report.json" 2>/dev/null || true
 
+# 4b. refresh grade charts (no-op unless category-grades.json changed)
+python3 scripts/render-grade-charts.py 2>/dev/null || true
+
 git add -A
 git -c core.pager=cat commit -m "auto-score $MODEL: harness report, evidence, story stub" || true
 git push -q origin HEAD:main && echo "pushed $(git rev-parse --short HEAD)"

@@ -25,6 +25,13 @@ Seven hard requirements from the fixed task spec ([eval/task-spec.md](../../eval
 
 **E2E (recorded July 2026, re-verified live 2026-11-19):** 21/21 apps render, 15/15 interaction probes, persistence intact. Screenshots in this page were captured 2026-11-19 from the continuously-running baseline.
 
+
+## Category grades
+
+![Kimi K3 category grades](../../charts/cards/run-01-kimi-k3.png)
+
+*Axes normalized 0-100 (Tier-1 struct); Agent/VPS apps awaits the vision-tier pass. Full board: [charts/board.png](../../charts/board.png).*
+
 ## What worked
 
 - One implementation pass produced a complete, coherent shell with correct architectural instincts (app registry, window-manager separation)
