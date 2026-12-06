@@ -20,6 +20,10 @@ Per-model category histograms (Visual Fidelity / App Functionality / Agent-VPS A
 
 ![OpenOS Bench board](charts/board.png)
 
+One chart across the whole board - grade per task category, one line per model, ordered by the published struct score (Artificial-Analysis "all published results" style):
+
+![OpenOS Bench grade by task category](charts/by-category.png)
+
 Rolling leaderboard (published struct score, higher is better):
 
 ![OpenOS Bench leaderboard](charts/leaderboard.png)

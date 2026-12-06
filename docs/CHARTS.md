@@ -6,9 +6,9 @@
 
 ## Publishing checklist (bench lane, 211)
 1. Add/fix the run row in `charts/category-grades.json` (id, doc, model, provider, color, struct, axes).
-2. `python3 scripts/render-grade-charts.py` -> rewrites `charts/cards/<stem>.png`, `charts/board.png`, `charts/leaderboard.png`.
+2. `python3 scripts/render-grade-charts.py` -> rewrites `charts/cards/<stem>.png`, `charts/board.png`, `charts/leaderboard.png`, `charts/by-category.png`.
 3. Commit charts + JSON + roster/doc changes together (`charts: <model> <struct>`).
 
 Provider colors in use: Moonshot `#1a1a1a`, Z.ai `#7b2fbf`, Alibaba `#2563eb`, MiniMax `#e0453a`, DeepSeek `#38bdf8`. Reuse for siblings; pick a new muted tone for new labs.
 
-X lane: `charts/board.png` and `charts/leaderboard.png` are the screenshot targets; raw URL = `https://raw.githubusercontent.com/lecharles/openos-bench/main/charts/<file>`.
+X lane: `charts/by-category.png`, `charts/board.png` and `charts/leaderboard.png` are the screenshot targets; raw URL = `https://raw.githubusercontent.com/lecharles/openos-bench/main/charts/<file>`.

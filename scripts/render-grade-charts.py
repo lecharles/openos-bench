@@ -133,4 +133,61 @@ f.tight_layout()
 f.savefig(os.path.join(ROOT, "charts", "leaderboard.png"), bbox_inches="tight")
 plt.close(f)
 
-print(f"rendered {n} cards + board.png + leaderboard.png")
+# --- by-category: AA-style lines, one series per model ---------------------
+# Provider colors collide across sibling runs (three Moonshot #1a1a1a), so this
+# chart uses a per-run palette; families stay tonally related.
+BY_COLOR = {
+    "run-01-kimi-k3": "#71717a", "run-05-kimi-k3.1": "#09090b", "run-08-kimi-k2.7-code": "#a1a1aa",
+    "run-02-glm-5.3": "#c4a3e8", "run-05-glm-5.4": "#7b2fbf",
+    "run-03-qwen3.8-max": "#2563eb", "run-04-minimax-m3": "#e0453a", "run-06-deepseek": "#38bdf8",
+}
+BY_CATS = [c for c in CATS if c["key"] != "agent"] + [
+    {"key": "overall", "label": "Overall\nstruct (75)", "weight": 75, "color": "#111111"}]
+xs = list(range(len(BY_CATS)))
+f, ax = plt.subplots(figsize=(11, 6.4), dpi=150)
+f.patch.set_facecolor("#ffffff")
+ax.set_facecolor("#ffffff")
+series = []
+for run in reversed(RUNS):  # weakest first so leaders draw on top (RUNS is struct-desc)
+    pts, ok = [], True
+    for c in BY_CATS:
+        v = run["struct"] if c["key"] == "overall" else run["axes"].get(c["key"])
+        if v is None:
+            ok = False
+            break
+        pts.append(v * 20 if c["key"] != "overall" else v)
+    if not ok:
+        continue
+    col = BY_COLOR.get(run["id"], run["color"])
+    ax.plot(xs, pts, color=col, lw=2.2, zorder=3,
+            marker="o", ms=6, mfc="white", mec=col, mew=2)
+    series.append((run, pts, col))
+# inline end labels with vertical collision spreading (AA-style)
+MIN_GAP = 4.5  # data units on the 0-108 axis
+series_sorted = sorted(series, key=lambda s: s[1][-1])
+ys = [s[1][-1] for s in series_sorted]
+for i in range(1, len(ys)):
+    if ys[i] - ys[i - 1] < MIN_GAP:
+        ys[i] = ys[i - 1] + MIN_GAP
+for (run, pts, col), ly in zip(series_sorted, ys):
+    if abs(ly - pts[-1]) > 1.5:
+        ax.plot([xs[-1] + 0.06, xs[-1] + 0.12], [pts[-1], ly], color=col, lw=0.8, alpha=0.55, zorder=2)
+    ax.text(xs[-1] + 0.16, ly, f'{run["model"]}  ({run["struct"]})',
+            fontsize=10, fontweight="bold", color=col, va="center", zorder=4)
+f.text(0.012, 0.985, "OpenOS Bench - all published results\nTier-1 struct axes, normalized 0-100 - "
+       "last column = published struct /100\nAgent/VPS apps pending vision tier for every run - excluded",
+       fontsize=10.5, color="#333333", va="top")
+ax.set_xticks(xs)
+ax.set_xticklabels([c["label"] for c in BY_CATS], fontsize=10)
+ax.set_ylim(0, 108)
+ax.set_xlim(-0.35, len(xs) - 1 + 2.15)
+ax.set_yticks([0, 25, 50, 75, 100])
+ax.set_title("Task category grade  -  higher is better", fontsize=15, fontweight="bold", pad=40, loc="left", x=0.012)
+ax.grid(axis="y", color="#dddddd", lw=0.7, zorder=0)
+for s in ("top", "right", "left"):
+    ax.spines[s].set_visible(False)
+ax.spines["bottom"].set_color("#aaaaaa")
+f.savefig(os.path.join(ROOT, "charts", "by-category.png"), bbox_inches="tight")
+plt.close(f)
+
+print(f"rendered {n} cards + board.png + leaderboard.png + by-category.png")
