@@ -58,6 +58,20 @@ MiniMax-M3 overtakes the K3 baseline (80 struct) on the board's Tier-1 measure a
 
 Framework-free ES modules with no build step is a deliberate judgment call that paid on the security/persistence axes (small attack surface, direct file store) and cost on boot latency. The global path-guard middleware - checking every route, including nonexistent ones, so probing reveals nothing - is the most architecturally mature security decision of any run so far. Socket.IO used lightly for session sync, not as crutch.
 
+## Challenge pass: is the 100 real? (Dec 6 reval)
+
+Operator skepticism (Dec 6): a 100 next to GLM-5.4's 76 deserves an attack, not a defense. Two independent challenges ran today:
+
+**1. Instrument-version asymmetry.** Run-04 was scored Nov 24 with click-path v0.1; the v2 rewrite (DOM-aware typing, ArrowDown-before-Enter, dock-slot persistence) landed Nov 25 18:38 PT - after grading. Resolved: the build was re-served fresh-state (data aside, loopback boot) and **re-run twice under v2** - both boots reproduce **100/100** with the identical green set (`eval/harness/reval-1206/run-04-boot{1,2}/`). v2 is the *more generous* instrument on spotlight chords, and M3 passes either way, so the 100 is not a v0.1 artifact.
+
+**2. Frame-diff forensics.** `frameChanged` is an MD5 whole-frame test, which can false-green on clock ticks or cursor blinks. Audited the original Nov 25 step PNGs with pixel diffing: the step transitions change 27-66% of the frame (full-viewport bboxes) - these are real overlay/window/grid state changes, not ticking pixels. `3-drag` passes on geometry, not frames: `moved: true` via window left-delta > 20px, measurable on both reval boots - M3 is currently the only run on the board whose windows answer the generic drag probe.
+
+**What the 100 does NOT claim.** Struct saturates: nine binary gates, five-point buckets - "excellent" and "merely triggers every frame change" both map to 5/5/5, so 100 = **T1 ceiling, not a perfect desktop**. Agent/VPS apps (25 pts) and visual texture (15 pts of fidelity) remain unmeasured at this tier; the provisional label travels with the number. And on shell density GLM-5.4 stays objectively ahead: 848 nodes / 146 icons / `focusedSearch: true` vs M3's ~720 nodes / 631 KB / `focusedSearch: false`.
+
+**The head-to-head read.** M3 vs GLM-5.4 is not 100-vs-76 as a quality gap; it is *plumbing completeness* vs *chrome richness*: M3 answers every interaction the harness can throw (launch-response and drag included), GLM-5.4 builds the denser, better-focused shell but leaves three probes unanswered. Same-budget, different winners. The board's discriminating axes (launch-response, drag) are exactly where M3 leads - until the vision tier scores fidelity texture and agent-app substance, that is what T1 can honestly see.
+
+**Rule update:** all future publishes record `instrument: v2` in the roster row; runs 01-03 carry v0.1 legacy labels.
+
 ## Human pass
 
 Status: queued - async, does not block the leaderboard.
