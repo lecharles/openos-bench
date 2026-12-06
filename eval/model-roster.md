@@ -4,6 +4,8 @@ One row per model, run # = build order. Status: `done` / `building` / `queued` /
 
 **Freshness gate (operator rule, Nov 19):** bench the LATEST refresh of each lineage at slot time; "post-Jul 2026" is a floor, not a target. K3 GA itself was Jul 2026 → the line is already on 3.1, which enters as run 05.
 
+**Instrument ledger (Dec 6):** runs 01-03 graded under click-path v0.1; v2 rewrite landed Nov 25 18:38 PT; run-04 re-verified under v2 twice (100 reproduced - challenge pass in its run doc); runs 05+ native v2. Struct saturates at the T1 ceiling: 100 = every gate answered, not a perfect desktop; vision tier + agent-apps pending before final ranking.
+
 | Run | Model | Lab | Release (verified Nov 19 cross-check) | Slot (PT) | Status | Harness | Struct /100 | Story |
 |---|---|---|---|---|---|---|---|---|
 | 01 | Kimi K3 (Jul GA) | Moonshot | 2026-07 | baseline | done | 21/21 legacy | 80 | docs/runs/run-01-kimi-k3.md |
