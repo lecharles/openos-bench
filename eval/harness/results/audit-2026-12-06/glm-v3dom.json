@@ -83,5 +83,5 @@
   "basis": "75pt measurable axes x20/15 structural signal",
   "excludes": "agent/VPS apps 25 + full visual 15/30 - vision tier pending"
  },
- "note": "clickpath-v2 DOM oracles; see docs/instrument-audit-2026-12-06.md F5 (oracle caveats)"
+ "note": "clickpath-v3-dom DOM oracles; see docs/instrument-audit-2026-12-06.md F5 (oracle caveats)"
 }
