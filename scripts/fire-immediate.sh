@@ -18,14 +18,18 @@ $(cat eval/task-spec.md)"
 
 # NN slug model-key display
 QUEUE=(
-  "17 qwen4-max        vercel-gateway/qwen4-max        Qwen4-Max"
-  "18 muse-ember-1-1   vercel-gateway/muse-ember-1.1   Meta-Muse-Ember-1.1"
   "14 flint-v1-1       vercel-gateway/flint-v1.1       Recursive-Flint-v1.1"
-  "13 amazon-ergo-1-0  vercel-gateway/ergo-1.0         Amazon-Ergo-1.0"
+  "18 muse-ember-1-1   vercel-gateway/muse-ember-1.1   Meta-Muse-Ember-1.1"
   "19 mistral-large-4  vercel-gateway/mistral-large-4  Mistral-Large-4"
   "20 minimax-m3-1-flash vercel-gateway/minimax-m3.1-flash MiniMax-M3.1-Flash"
 )
-
+# Dec 9 retry: batch-1 blocked on opencode external_directory auto-reject;
+# permission fix now in ~/.config/opencode/opencode.jsonc (deny->allow).
+for NN in 14 18 19 20; do
+  for D in /home/hermes/openos-builds/run-$NN-*; do
+    [ -d "$D" ] && [ ! -f "$D/STATUS.md" ] && mv "$D" "$D-attempt1" 2>/dev/null
+  done
+done
 for row in "${QUEUE[@]}"; do
   read -r NN SLUG MID NAME <<<"$row"
   DIR="$BUILDS/run-$NN-$SLUG"
@@ -44,7 +48,7 @@ for row in "${QUEUE[@]}"; do
 }
 EOF
   [ -d node_modules ] || npm install --no-audit --no-fund >/dev/null 2>&1 || true
-  timeout 5400 opencode run -m "$MID" "$PROMPT" >"$LOG" 2>&1
+  timeout 6300 opencode run -m "$MID" "$PROMPT" >"$LOG" 2>&1
   echo "[fire] run $NN build exit=$? $(date -Is)"
   # score with the official instrument
   PORT=$((3100+NN))
