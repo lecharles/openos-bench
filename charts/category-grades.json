@@ -201,6 +201,22 @@
         "agent": null,
         "pp": 1
       }
+    },
+    {
+      "id": "run-20-minimax-m3-1-flash",
+      "doc": "run-20-minimax-m3-1-flash.md",
+      "model": "MiniMax-M3.1-Flash",
+      "provider": "MiniMax",
+      "color": "#e0453a",
+      "struct": 86,
+      "legacy": false,
+      "axes": {
+        "vf": 5,
+        "af": 4,
+        "agent": null,
+        "pp": 4
+      },
+      "note": "Dec 9 retry after attempt-1 did-not-serve (sandbox wall) - supersedes the blocked line; densest boot on board (3224 nodes), single-boot band rule applies"
     }
   ],
   "categories": [
