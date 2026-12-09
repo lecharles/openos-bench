@@ -96,6 +96,7 @@ gisoo
 github-copilot
 gitlab
 gmicloud
+gnani
 google
 google-vertex
 google-vertex-anthropic
@@ -241,6 +242,7 @@ sambanova
 sandbase
 sap-ai-core
 sarvam
+saygm
 scaleway
 scnet-token-plan
 scx-ai
