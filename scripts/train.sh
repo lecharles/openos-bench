@@ -14,6 +14,9 @@ action="${1:-start-next}"
 if [ "$action" = "start-next" ]; then
   # skip if a worker session is already alive
   if tmux ls 2>/dev/null | grep -q '^openos-run'; then echo "[train] worker already running, skip"; exit 0; fi
+  # Dec 8 reconciliation: gateway immediate-fire batches run in the worker lane (own tmux + clone);
+  # never start a Go-key build while one is alive - one concurrent build, always.
+  if pgrep -f "scripts/fire-immediate" >/dev/null; then echo "[train] gateway batch alive, skip"; exit 0; fi
   # parse first queued row from roster: | NN | Model | ... capture run number + model display name
   # (Nov 24 fix: Status is field $7 not $8; old code checked the empty Harness col and
   #  clobbered the grep fallback -> false "roster exhausted" since Nov 19)
