@@ -1,0 +1,55 @@
+{
+  "url": "http://127.0.0.1:3109/",
+  "when": "2026-12-09T07:26:50.611Z",
+  "checks": {
+    "boot.dom-nodes": {
+      "pass": false,
+      "detail": "nodes=100"
+    },
+    "render.non-blank": {
+      "pass": true,
+      "detail": "png=925270B bg=rgb(5, 6, 10)"
+    },
+    "shell.menubar-region": {
+      "pass": true,
+      "detail": "candidates=1"
+    },
+    "shell.dock-region": {
+      "pass": true,
+      "detail": "candidates=1"
+    },
+    "spotlight.overlay-detect": {
+      "pass": false,
+      "detail": "frame=false dom-overlay=false focused-search=false"
+    },
+    "apps.window-opens": {
+      "pass": false,
+      "detail": "1/5 unique frames"
+    },
+    "persistence.survives-reload": {
+      "pass": false,
+      "detail": "nodes 100->100"
+    },
+    "stability.page-errors": {
+      "pass": true,
+      "detail": "errors=2"
+    }
+  },
+  "screenshots": [
+    "/home/hermes/openos-work/eval/harness/results/run-9-longcat-2-5/00-boot.png",
+    "/home/hermes/openos-work/eval/harness/results/run-9-longcat-2-5/01-spotlight-attempt.png",
+    "/home/hermes/openos-work/eval/harness/results/run-9-longcat-2-5/02-dock-click-0.35.png",
+    "/home/hermes/openos-work/eval/harness/results/run-9-longcat-2-5/02-dock-click-0.5.png",
+    "/home/hermes/openos-work/eval/harness/results/run-9-longcat-2-5/02-dock-click-0.65.png",
+    "/home/hermes/openos-work/eval/harness/results/run-9-longcat-2-5/03-after-reload.png"
+  ],
+  "pageErrors": [
+    "APPPS is not defined",
+    "APPPS is not defined"
+  ],
+  "summary": {
+    "passed": 4,
+    "total": 8,
+    "pct": 50
+  }
+}
