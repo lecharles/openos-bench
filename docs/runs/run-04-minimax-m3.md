@@ -75,3 +75,15 @@ Operator skepticism (Dec 6): a 100 next to GLM-5.4's 76 deserves an attack, not 
 ## Human pass
 
 Status: queued - async, does not block the leaderboard.
+
+---
+
+## Revision (Dec 9) - 100 → 84 (operator course-correct)
+
+The published 100 came from the Nov 24 v0.1 click-path pass. Per the instrument ledger, struct saturates at the T1 ceiling under v0.1: 100 = "every gate answered", not "perfect desktop". The Dec 6 two-boot reval under v2 (eval/harness/reval-1206/run-04-boot{1,2}) had already been collected and never processed:
+
+- Both boots: app-open, drag, launchpad, spotlight-launch, context-menu, persistence (typed+survived) green; 0 page errors.
+- Both boots RED: spotlight auto-focus (`focusedSearch:false`) - the overlay opens but the search field never takes focus, a real usability gap the v0.1 probe did not test.
+- First-paint variance between identical boots: icons 70 vs 152, DOM 557 vs 1107 - seed/render consistency issue.
+
+Doctrine band (K3.1 reval precedent, 80-92 for 8/8-class builds with spotlight flake): **84 (prov.)**, axes vf 5 / af 4 / pp 4. Provisional 100 retained above per rule 2; leaderboard + charts re-rendered at 84. Board impact: MiniMax-M3 drops from #1 to #2 behind Kimi K3.1 (88).
