@@ -1,1 +1,52 @@
-{"served":false}
+{
+  "url": "http://127.0.0.1:3120/",
+  "when": "2026-12-09T14:57:14.119Z",
+  "checks": {
+    "boot.dom-nodes": {
+      "pass": true,
+      "detail": "nodes=3224"
+    },
+    "render.non-blank": {
+      "pass": true,
+      "detail": "png=979215B bg=rgb(236, 238, 241)"
+    },
+    "shell.menubar-region": {
+      "pass": true,
+      "detail": "candidates=1"
+    },
+    "shell.dock-region": {
+      "pass": true,
+      "detail": "candidates=3"
+    },
+    "spotlight.overlay-detect": {
+      "pass": true,
+      "detail": "frame=true dom-overlay=true focused-search=true"
+    },
+    "apps.window-opens": {
+      "pass": true,
+      "detail": "5/5 unique frames"
+    },
+    "persistence.survives-reload": {
+      "pass": true,
+      "detail": "nodes 3224->3301"
+    },
+    "stability.page-errors": {
+      "pass": true,
+      "detail": "errors=0"
+    }
+  },
+  "screenshots": [
+    "/home/hermes/openos-work/eval/harness/results/run-20-minimax-m3-1-flash/00-boot.png",
+    "/home/hermes/openos-work/eval/harness/results/run-20-minimax-m3-1-flash/01-spotlight-attempt.png",
+    "/home/hermes/openos-work/eval/harness/results/run-20-minimax-m3-1-flash/02-dock-click-0.35.png",
+    "/home/hermes/openos-work/eval/harness/results/run-20-minimax-m3-1-flash/02-dock-click-0.5.png",
+    "/home/hermes/openos-work/eval/harness/results/run-20-minimax-m3-1-flash/02-dock-click-0.65.png",
+    "/home/hermes/openos-work/eval/harness/results/run-20-minimax-m3-1-flash/03-after-reload.png"
+  ],
+  "pageErrors": [],
+  "summary": {
+    "passed": 8,
+    "total": 8,
+    "pct": 100
+  }
+}
