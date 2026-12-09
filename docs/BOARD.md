@@ -41,7 +41,7 @@ revision so far is MiniMax-M3 below.
 
 ## In flight
 
-- **Retry lane (running, tmux `openos-runfire`, since 05:39 PT):** Flint v1.1 **retried and still did not serve** (post-permission-fix it read a sibling run's build dir instead of writing code - now a behavior problem, see roster row 14); **Meta Muse Ember 1.1 retried clean and is now GRADED at 70** (row above); Mistral-Large-4 building now (~06:00 PT); MiniMax-M3.1-Flash next in the same queue.
+- **Retry lane (running, tmux `openos-runfire`, since 05:39 PT):** **Meta Muse Ember 1.1 retried clean and is now GRADED at 70** (row above); Flint v1.1 **retried and still did not serve** (post-permission-fix it read a sibling run's build dir instead of writing code - now a behavior problem, see roster row 14); Mistral-Large-4 **retried and still did not serve** (465-line backend, no `public/` - it died on an `/tmp` auto-reject; needs a `/tmp` allowance, not another code retry); MiniMax-M3.1-Flash building now (~06:06 PT).
 - **Batch 3 (latest-and-greatest, queued tonight):** MiniMax-M4 (gateway-live today), StepFun Step-5 GA, Gemma 4 26B-A4B, DeepSeek-V4.1-Flash-1017.
 - Pending for all rows: Tier-2 vision pass (visual-fidelity upgrade + the 25-pt agent/VPS column). Blocked on the documented Tier-2 infra (docs/EVALUATOR.md), honestly excluded meanwhile.
 
