@@ -14,7 +14,7 @@ second chances, timeboxed. Morning after, a neutral Playwright instrument
 drag, launchpad, spotlight + launch, context menu, persistence across reload,
 error-free boot. Struct /100 is the band score of that pass; the axes are
 visual fidelity (30), app functionality (30), agent/VPS apps (25, pending),
-perf/persistence (15).
+perf/persistence (15). **Chart note (Dec 9 fix):** the Agent/VPS-apps axis (25 pts) is a Tier-2 vision pass that no run has been graded on yet - it was rendering as a gray zero bar on every card and reading like a universal failure. It is now excluded from all charts until first measured; no struct score ever included it.
 
 **Instrument honesty rule:** click-path v0.1 (runs 01-04's first pass) scored
 "every gate answered = 100". That saturated at the Tier-1 ceiling and is NOT a
@@ -42,7 +42,7 @@ revision so far is MiniMax-M3 below.
 
 - **Retrying now** (sandbox permission fix applied, ~105-min timebox): Flint v1.1, Meta Muse Ember 1.1 (partial build attempt 1 archived), Mistral-Large-4, MiniMax-M3.1-Flash.
 - **Batch 3 (latest-and-greatest, queued tonight):** MiniMax-M4 (gateway-live today), StepFun Step-5 GA, Gemma 4 26B-A4B, DeepSeek-V4.1-Flash-1017.
-- Pending for all rows: vision tier + agent-apps axes (the 25-point agent column is why no 100 exists on this board by design).
+- Pending for all rows: Tier-2 vision pass (visual-fidelity upgrade + the 25-pt agent/VPS column). Blocked on the documented Tier-2 infra (docs/EVALUATOR.md), honestly excluded meanwhile.
 
 ## Chart set
 

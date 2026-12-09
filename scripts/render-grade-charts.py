@@ -29,7 +29,13 @@ plt.rcParams.update({
     "ytick.color": "#666666",
 })
 
-CATS = DATA["categories"]
+# Dec 9 fix (operator): axes that no run has ever measured (Agent/VPS apps =
+# Tier-2 vision pass, pending infra) are EXCLUDED from all charts instead of
+# rendering as gray zero-bars that read like failures. The axis returns to the
+# cards automatically as soon as any run carries a value. Struct scores never
+# included it (provisional /100 over measurable axes only, docs/EVALUATOR.md).
+CATS = [c for c in DATA["categories"]
+        if any(r["axes"].get(c["key"]) is not None for r in DATA["runs"])]
 RUNS = sorted(DATA["runs"], key=lambda r: -r["struct"])
 
 
@@ -96,8 +102,9 @@ nrows = (n + 1) // 2
 f, axes = plt.subplots(nrows, ncols, figsize=(11, 4.3 * nrows), dpi=150)
 f.suptitle("OpenOS Bench - category grades per model",
            fontsize=16, fontweight="bold", y=0.995)
-f.text(0.5, 0.977, "Tier-1 struct axes, normalized 0-100  -  sorted by published struct score",
-       ha="center", fontsize=10, color="#777777")
+f.text(0.5, 0.977, "Tier-1 struct axes, normalized 0-100  -  sorted by published struct score  -  "
+       "measured axes only (Agent/VPS = Tier-2 vision pass, pending for all runs, not part of any score)",
+       ha="center", fontsize=9, color="#777777")
 flat = axes.flatten()
 for i, run in enumerate(RUNS):
     card(run, ax=flat[i], compact=True)
