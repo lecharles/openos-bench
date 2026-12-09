@@ -157,6 +157,22 @@
       }
     },
     {
+      "id": "run-18-muse-ember-1-1",
+      "doc": "run-18-muse-ember-1-1.md",
+      "model": "Meta Muse Ember 1.1",
+      "provider": "Meta",
+      "color": "#1877f2",
+      "struct": 70,
+      "legacy": false,
+      "axes": {
+        "vf": 4,
+        "af": 3,
+        "agent": null,
+        "pp": 3
+      },
+      "note": "API-only, OSS status unconfirmed (no released weights); Dec 9 retry after attempt 1 stalled on the sandbox wall - supersedes the did-not-serve line"
+    },
+    {
       "id": "run-13-amazon-ergo-1-0",
       "doc": "run-13-amazon-ergo-1-0.md",
       "model": "Amazon Ergo 1.0",

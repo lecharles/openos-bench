@@ -21,7 +21,7 @@ perf/persistence (15). **Chart note (Dec 9 fix):** the Agent/VPS-apps axis (25 p
 perfect desktop. v0.1 numbers were re-graded under v2; the one published
 revision so far is MiniMax-M3 below.
 
-## The Board (Dec 9, 05:50 PT)
+## The Board (Dec 9, 06:05 PT)
 
 | # | Model | Struct | Harness | Why that number |
 |---|---|---|---|---|
@@ -34,13 +34,14 @@ revision so far is MiniMax-M3 below.
 | 6= | **GLM-5.3** | **72** | 7/8 | Solid shell, app-open pass rate below the 88-tier; spotlight weak. |
 | 6= | **Qwen3.8-Max** | **72** | 7/8 | The previous Qwen flagship - now outsold by its own successor's small open model. Window-manager drag measurable but Finder app depth thin. |
 | 6= | **DeepSeek-V4.1-Flash** | **72** | 8/8 neutral | Full gate answers on re-run; overnight crosscheck retained at 7/10 - the delta is the story: fast-flash variants answer gates but skim depth. The 1017 refresh (run-27, queued) tests whether that holds. |
-| 10 | **Amazon Ergo 1.0** (1.1T MoE) | **68** | 7/8 | re:Invent flagship, same spotlight-red family, and the weakest boot of the 7/8 tier: 168 DOM nodes at first sight. Scale did not transfer to desktop-building: thin shell, sparse app layer. Big-API-flop angle for the post. |
-| 11 | **Kimi-K2.7-Code** | **64** | 7/8 | Pre-K3 specialist control: code-tuned narrow model builds a narrower desktop. The control proves the K-line's jump is real. |
-| 12 | **LongCat-2.5** | **48** | 5/8 | Four reds: under-threshold boot (100 DOM), no spotlight, 1/5 apps unique, persistence dead (100→100 nodes) + 2 page errors. Meituan's cat is a chat model cosplaying as an agent. |
+| 10 | **Meta Muse Ember 1.1** (API-only) | **70** | 7/8 | Meta's first datapoint, and the retry is the story: attempt 1 never served (it reached for a Python seed script in a Node task, then stalled on the sandbox wall); the post-fix build shipped 15 apps and 1,460 LOC in ~7 minutes. Chrome is CSS-rich (backdrop blur, `spotIn` animation, dock magnification, 4 wallpapers) but the first sight is thin (177 nodes) and reload is byte-identical 177→177 - deterministic restore, no rehydration growth, so it cannot pay like run-17's 486→985. Spotlight red is the two-chord toggle shape again. **Weights unreleased - not an OSS result.** |
+| 11 | **Amazon Ergo 1.0** (1.1T MoE) | **68** | 7/8 | re:Invent flagship, same spotlight-red family, and the weakest boot of the 7/8 tier: 168 DOM nodes at first sight. Scale did not transfer to desktop-building: thin shell, sparse app layer. Big-API-flop angle for the post. |
+| 12 | **Kimi-K2.7-Code** | **64** | 7/8 | Pre-K3 specialist control: code-tuned narrow model builds a narrower desktop. The control proves the K-line's jump is real. |
+| 13 | **LongCat-2.5** | **48** | 5/8 | Four reds: under-threshold boot (100 DOM), no spotlight, 1/5 apps unique, persistence dead (100→100 nodes) + 2 page errors. Meituan's cat is a chat model cosplaying as an agent. |
 
 ## In flight
 
-- **Retrying now** (sandbox permission fix applied, ~105-min timebox): Flint v1.1, Meta Muse Ember 1.1 (partial build attempt 1 archived), Mistral-Large-4, MiniMax-M3.1-Flash.
+- **Retry lane (running, tmux `openos-runfire`, since 05:39 PT):** Flint v1.1 **retried and still did not serve** (post-permission-fix it read a sibling run's build dir instead of writing code - now a behavior problem, see roster row 14); **Meta Muse Ember 1.1 retried clean and is now GRADED at 70** (row above); Mistral-Large-4 building now (~06:00 PT); MiniMax-M3.1-Flash next in the same queue.
 - **Batch 3 (latest-and-greatest, queued tonight):** MiniMax-M4 (gateway-live today), StepFun Step-5 GA, Gemma 4 26B-A4B, DeepSeek-V4.1-Flash-1017.
 - Pending for all rows: Tier-2 vision pass (visual-fidelity upgrade + the 25-pt agent/VPS column). Blocked on the documented Tier-2 infra (docs/EVALUATOR.md), honestly excluded meanwhile.
 
