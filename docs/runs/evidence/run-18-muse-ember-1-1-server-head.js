@@ -1,242 +1,175 @@
-// OpenOS server: sandbox filesystem API + persisted state. No build step.
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const app = express();
-const PORT = Number(process.env.PORT || 8080);
+const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
-const PUBLIC = path.join(__dirname, 'public');
-const ROOT = path.join(__dirname, 'homefs');          // virtual home (allow-list)
-const STATE_FILE = path.join(__dirname, 'data', 'state.json');
+const HOME = path.join(__dirname, 'home');
+const TRASH_DIR = path.join(HOME, '.trash');
+const DATA_DIR = path.join(__dirname, 'data');
+const STATE_FILE = path.join(DATA_DIR, 'state.json');
 
-fs.mkdirSync(ROOT, { recursive: true });
-fs.mkdirSync(path.join(ROOT, '.Trash'), { recursive: true });
-fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
+for (const d of [HOME, TRASH_DIR, DATA_DIR,
+  path.join(HOME,'Documents'), path.join(HOME,'Desktop'), path.join(HOME,'Downloads'),
+  path.join(HOME,'Pictures'), path.join(HOME,'Music')]) fs.mkdirSync(d, {recursive:true});
 
-app.use(express.json({ limit: '8mb' }));
-
-// ---------- helpers ----------
-let state = { windows: [], settings: {}, notes: [] };
-try { state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { /* first run */ }
-Object.assign(state, { windows: state.windows || [], settings: state.settings || {}, notes: state.notes || [] });
-
-function saveState() {
-  try { fs.writeFileSync(STATE_FILE, JSON.stringify(state)); } catch (e) { console.error('saveState', e); }
+// ---------- PNG generator (real images for Preview/Photos) ----------
+function crc32(buf){let t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}let crc=0xffffffff;for(let i=0;i<buf.length;i++)crc=t[(crc^buf[i])&0xff]^(crc>>>8);return (crc^0xffffffff)>>>0}
+function chunk(type,data){const len=Buffer.alloc(4);len.writeUInt32BE(data.length);const body=Buffer.concat([Buffer.from(type),data]);const crc=Buffer.alloc(4);crc.writeUInt32BE(crc32(body));return Buffer.concat([len,body,crc])}
+function makePNG(w,h,c1,c2,c3){
+  const raw=Buffer.alloc(h*(1+w*3));let p=0;
+  for(let y=0;y<h;y++){raw[p++]=0;for(let x=0;x<w;x++){
+    const t=x/w,s=y/h;
+    let r=Math.round(c1[0]+(c2[0]-c1[0])*t+(c3[0]-c1[0])*s*0.4);
+    let g=Math.round(c1[1]+(c2[1]-c1[1])*t+(c3[1]-c1[1])*s*0.4);
+    let b=Math.round(c1[2]+(c2[2]-c1[2])*t+(c3[2]-c1[2])*s*0.4);
+    const sun=Math.hypot(x-w*0.72,y-h*0.32);
+    if(sun<44){r=255;g=235;b=180}
+    if(y>h*0.78 && Math.sin(x*0.05+y*0.3)>0.6){r=Math.max(0,r-70);g=Math.max(0,g-70);b=Math.max(0,b-50)}
+    raw[p++]=Math.max(0,Math.min(255,r));raw[p++]=Math.max(0,Math.min(255,g));raw[p++]=Math.max(0,Math.min(255,b));
+  }}
+  const ihdr=Buffer.alloc(13);ihdr.writeUInt32BE(w,0);ihdr.writeUInt32BE(h,4);ihdr[8]=8;ihdr[9]=2;
+  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ihdr),chunk('IDAT',zlib.deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
 }
-setInterval(saveState, 3000);
-process.on('exit', saveState);
-
-const TEXT_EXT = /\.(txt|md|json|log|html?|css|js|ts)$/i;
-const IMG_EXT = /\.(png|jpe?g|gif|webp|svg|avif|bmp|ico)$/i;
-const AUDIO_EXT = /\.(mp3|wav|ogg|m4a|flac)$/i;
-const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.bmp': 'image/bmp', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.txt': 'text/plain', '.md': 'text/plain', '.json': 'application/json', '.html': 'text/html' };
-
-function safeJoin(reqPath) {
-  if (typeof reqPath !== 'string' || !reqPath) return null;
-  if (/\0/.test(reqPath)) return null;
-  try { reqPath = decodeURIComponent(reqPath); } catch (e) { return null; }
-  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(reqPath)) return null;   // scheme like file:
-  let rel = path.normalize(reqPath).replace(/^([/\\])+/, '');
-  if (!rel) rel = '.';
-  const abs = path.resolve(ROOT, rel);
-  if (abs !== ROOT && !abs.startsWith(ROOT + path.sep)) return null;  // allow-list enforcement
-  return abs;
+function seed(){
+  const pics=[['sunset.png',[255,110,60],[255,180,90],[120,60,180]],['ocean.png',[20,140,220],[60,200,230],[10,60,140]],['meadow.png',[90,200,120],[200,230,140],[40,120,60]],['dusk.png',[60,50,140],[180,90,170],[255,140,90]]];
+  for(const [n,a,b,c] of pics){const f=path.join(HOME,'Pictures',n);if(!fs.existsSync(f))fs.writeFileSync(f,makePNG(640,400,a,b,c));}
+  const files={
+    'Documents/Welcome to OpenOS.txt':'Welcome to OpenOS\n==================\n\nThis is your home folder, served by a real backend API.\n\nTry:\n- Drag windows by their title bars\n- Resize from any edge or corner\n- Press Cmd/Ctrl+Space for Spotlight\n- Right-click the desktop and files\n- Open Terminal in the Dock and type "help"\n\nFiles you create here persist on the server.\n',
+    'Documents/Meeting Notes.txt':'Design review — Tuesday 10:00\n- Ship the new Dock magnification\n- Window animations at 60fps\n- Remember: deploy before Friday\n',
+    'Desktop/Hello Shortcut.txt':'Double-click me in Finder to open.\nRight-click me for the context menu.\n',
+    'Welcome.txt':'OpenOS home directory.\nBrowse with Finder, open images in Preview, view photos in Photos.\n',
+    'Music/README.txt':'Your music library lives here in spirit.\nOpen the Music app to see the player.\n'
+  };
+  for(const [rel,content] of Object.entries(files)){const f=path.join(HOME,rel);if(!fs.existsSync(f))fs.writeFileSync(f,content);}
 }
-function relOf(abs) { const r = path.relative(ROOT, abs); return r ? '/' + r.split(path.sep).join('/') : '/'; }
-function kindOf(name) {
-  if (IMG_EXT.test(name)) return 'image';
-  if (AUDIO_EXT.test(name)) return 'audio';
-  if (TEXT_EXT.test(name)) return 'text';
-  return 'file';
+seed();
+
+// ---------- Security: path allow-list ----------
+const SYSTEM_PREFIXES = ['/etc','/root','/proc','/sys','/dev','/bin','/sbin','/usr','/var','/boot','/lib','/opt','/shadow'];
+function resolveInside(rawPath){
+  // returns {abs, rel} or {error,status}
+  let p = decodeURIComponent(String(rawPath||'/')).replace(/\\/g,'/');
+  if(p.includes('\0')) return {error:'bad path',status:400};
+  // Absolute system paths outside the virtual home => 403 (incl. /etc/shadow probe)
+  for(const pre of SYSTEM_PREFIXES){ if(p===pre || p.startsWith(pre+'/')) return {error:'Forbidden: outside allow-list',status:403}; }
+  if(!p.startsWith('/')) p='/'+p;
+  const rel = p.replace(/^\/+/,'');
+  const abs = path.resolve(HOME, rel);
+  if(!abs.startsWith(HOME + path.sep) && abs!==HOME) return {error:'Forbidden: path traversal',status:403};
+  // block hidden / internal dirs (except trash API handles its own)
+  const parts = rel.split('/').filter(Boolean);
+  if(parts.length && parts[0].startsWith('.') && !(parts[0]==='.trash')) return {error:'Forbidden: hidden path',status:403};
+  return {abs, rel:'/'+rel};
 }
-function cleanName(name) {
-  if (!name || typeof name !== 'string') return null;
-  name = name.trim();
-  if (!name || name === '.' || name === '..' || /[/\\\0]/.test(name)) return null;
-  return name;
+function guard(p,res,next){
+  const r=resolveInside(p);
+  if(r.error) return res.status(r.status).json({error:r.error});
+  return r;
 }
-function deny(res, code = 403) { return res.status(code).json({ error: code === 400 ? 'bad request' : 'forbidden' }); }
-function fail(res, e) {
-  if (!e || !e.code) return res.status(400).json({ error: String(e && e.message || 'error') });
-  if (e.code === 'ENOENT') return res.status(404).json({ error: 'not found' });
-  if (e.code === 'EEXIST') return res.status(409).json({ error: 'exists' });
-  return res.status(400).json({ error: e.message });
-}
-function uniquePath(target) {
-  if (!fs.existsSync(target)) return target;
-  const d = path.dirname(target), b = path.basename(target);
-  const i = b.lastIndexOf('.');
-  const stem = i > 0 ? b.slice(0, i) : b, ext = i > 0 ? b.slice(i) : '';
-  for (let n = 2; n < 1000; n++) { const c = path.join(d, `${stem} ${n}${ext}`); if (!fs.existsSync(c)) return c; }
-  return target + ' ' + Date.now();
-}
-async function rimraf(target) {
-  if (!(await fs.promises.lstat(target)).isDirectory()) return fs.promises.unlink(target);
-  for (const e of await fs.promises.readdir(target)) await rimraf(path.join(target, e));
-  return fs.promises.rmdir(target);
-}
+app.use((req,res,next)=>{ // any raw system-path probe (e.g. GET /etc/shadow) -> 403
+  for(const pre of SYSTEM_PREFIXES){ if(req.path===pre||req.path.startsWith(pre+'/')) return res.status(403).json({error:'Forbidden'}); }
+  next();
+});
+app.use(express.json({limit:'2mb'}));
+app.use(express.static(path.join(__dirname,'public')));
 
-// ---------- API: filesystem ----------
-app.get('/api/fs', async (req, res) => {
-  const abs = safeJoin(req.query.path || '/');
-  if (!abs) return deny(res);
-  try {
-    const st = await fs.promises.stat(abs);
-    if (!st.isDirectory()) return res.status(400).json({ error: 'not a directory' });
-    const names = await fs.promises.readdir(abs);
-    const entries = [];
-    for (const name of names) {
-      if (name === '.Trash') continue;
-      const p = path.join(abs, name);
-      try {
-        const s = await fs.promises.lstat(p);
-        const isDir = s.isDirectory();
-        entries.push({ name, path: relOf(p), type: isDir ? 'folder' : kindOf(name), size: isDir ? 0 : s.size, mtime: s.mtimeMs });
-      } catch (e) { /* skip broken */ }
-    }
-    entries.sort((a, b) => (a.type === 'folder' ? 0 : 1) - (b.type === 'folder' ? 0 : 1) || a.name.localeCompare(b.name));
-    return res.json({ path: relOf(abs), entries });
-  } catch (e) { return fail(res, e); }
+// ---------- State persistence (server-side JSON) ----------
+function loadState(){ try{return JSON.parse(fs.readFileSync(STATE_FILE,'utf8'))}catch(e){return {}} }
+function saveState(s){ fs.writeFileSync(STATE_FILE, JSON.stringify(s,null,2)); }
+const TRASH_META_FILE = path.join(DATA_DIR, 'trash-meta.json');
+function loadTrashMeta(){ try{return JSON.parse(fs.readFileSync(TRASH_META_FILE,'utf8'))}catch(e){return {}} }
+function saveTrashMeta(m){ fs.writeFileSync(TRASH_META_FILE, JSON.stringify(m)); }
+app.get('/api/state',(req,res)=>res.json(loadState()));
+app.post('/api/state',(req,res)=>{ try{ saveState(req.body||{}); res.json({ok:true}); }catch(e){ res.status(500).json({error:String(e)}) } });
+
+// ---------- Filesystem API ----------
+app.get('/api/files',(req,res)=>{
+  const r=guard(req.query.path||'/',res);
+  if(res.headersSent) return;
+  if(!fs.existsSync(r.abs)) return res.status(404).json({error:'not found'});
+  const st=fs.statSync(r.abs);
+  if(!st.isDirectory()) return res.status(400).json({error:'not a directory'});
+  const items=fs.readdirSync(r.abs,{withFileTypes:true}).filter(d=>!d.name.startsWith('.')).map(d=>{
+    const p=path.join(r.abs,d.name); let size=0,mtime=null;
+    try{const s=fs.statSync(p);size=s.size;mtime=s.mtime.toISOString()}catch(e){}
+    return {name:d.name, isDir:d.isDirectory(), size, mtime, ext:path.extname(d.name).toLowerCase()};
+  }).sort((a,b)=>(b.isDir-a.isDir)||a.name.localeCompare(b.name));
+  res.json({path:r.rel, items});
+});
+app.get('/api/file-text',(req,res)=>{
+  const r=guard(req.query.path||'/',res); if(res.headersSent)return;
+  if(!fs.existsSync(r.abs)) return res.status(404).json({error:'not found'});
+  if(fs.statSync(r.abs).isDirectory()) return res.status(400).json({error:'is directory'});
+  res.type('text/plain').send(fs.readFileSync(r.abs,'utf8'));
+});
+app.get('/api/raw',(req,res)=>{
+  const r=guard(req.query.path||'/',res); if(res.headersSent)return;
+  if(!fs.existsSync(r.abs)) return res.status(404).json({error:'not found'});
+  if(fs.statSync(r.abs).isDirectory()) return res.status(400).json({error:'is directory'});
+  res.sendFile(r.abs);
+});
+app.post('/api/mkdir',(req,res)=>{
+  const r=guard(req.body.path||'/',res); if(res.headersSent)return;
+  fs.mkdirSync(r.abs,{recursive:true}); res.json({ok:true,path:r.rel});
+});
+app.post('/api/write',(req,res)=>{
+  const r=guard(req.body.path||'/',res); if(res.headersSent)return;
+  fs.mkdirSync(path.dirname(r.abs),{recursive:true});
+  fs.writeFileSync(r.abs, req.body.content||'');
+  res.json({ok:true,path:r.rel});
+});
+app.post('/api/rename',(req,res)=>{
+  const r=guard(req.body.path||'/',res); if(res.headersSent)return;
+  const newName=String(req.body.newName||'').trim();
+  if(!newName||newName.includes('/')||newName.includes('..')) return res.status(400).json({error:'bad name'});
+  const dest=path.join(path.dirname(r.abs),newName);
+  if(!dest.startsWith(HOME+path.sep)) return res.status(403).json({error:'Forbidden'});
+  if(fs.existsSync(dest)) return res.status(409).json({error:'name exists'});
+  fs.renameSync(r.abs,dest); res.json({ok:true,path:'/'+path.relative(HOME,dest)});
+});
+app.post('/api/trash',(req,res)=>{
+  const r=guard(req.body.path||'/',res); if(res.headersSent)return;
+  if(r.rel==='/') return res.status(400).json({error:'cannot trash root'});
+  const base=path.basename(r.abs); let dest=path.join(TRASH_DIR,base), i=1;
+  while(fs.existsSync(dest)){dest=path.join(TRASH_DIR, base.replace(/(\..*)?$/,'')+' '+i+ (path.extname(base)||'')); i++;}
+  fs.renameSync(r.abs,dest);
+  const meta=loadTrashMeta(); meta[path.basename(dest)]=r.rel; saveTrashMeta(meta);
+  res.json({ok:true,trashed:path.basename(dest), original:r.rel});
+});
+app.get('/api/trash-list',(req,res)=>{
+  const items=fs.readdirSync(TRASH_DIR,{withFileTypes:true}).map(d=>{
+    const p=path.join(TRASH_DIR,d.name);let size=0,mtime=null;
+    try{const s=fs.statSync(p);size=s.size;mtime=s.mtime.toISOString()}catch(e){}
+    return {name:d.name,isDir:d.isDirectory(),size,mtime,ext:path.extname(d.name).toLowerCase()};
+  }).sort((a,b)=>a.name.localeCompare(b.name));
+  res.json({items});
+});
+app.post('/api/restore',(req,res)=>{
+  const name=String(req.body.name||'');
+  if(!name||name.includes('/')||name.includes('..')) return res.status(400).json({error:'bad name'});
+  const src=path.join(TRASH_DIR,name);
+  if(!src.startsWith(TRASH_DIR+path.sep)||!fs.existsSync(src)) return res.status(404).json({error:'not in trash'});
+  const meta=loadTrashMeta(); const orig=meta[name]||('/'+name);
+  const origAbs=path.resolve(HOME, orig.replace(/^\/+/,''));
+  const destDir=(origAbs.startsWith(HOME+path.sep))?path.dirname(origAbs):HOME;
+  fs.mkdirSync(destDir,{recursive:true});
+  let dest=path.join(destDir,name), i=1;
+  while(fs.existsSync(dest)){dest=path.join(destDir,name.replace(/(\..*)?$/,'')+' '+i+(path.extname(name)||''));i++;}
+  fs.renameSync(src,dest); delete meta[name]; saveTrashMeta(meta);
+  res.json({ok:true,path:'/'+path.relative(HOME,dest)});
+});
+app.post('/api/delete',(req,res)=>{
+  const r=guard(req.body.path||'/',res); if(res.headersSent)return;
+  if(!fs.existsSync(r.abs)) return res.status(404).json({error:'not found'});
+  fs.rmSync(r.abs,{recursive:true,force:true}); res.json({ok:true});
+});
+app.post('/api/empty-trash',(req,res)=>{
+  for(const n of fs.readdirSync(TRASH_DIR)) fs.rmSync(path.join(TRASH_DIR,n),{recursive:true,force:true});
+  res.json({ok:true});
 });
 
-app.get('/api/fs/read', async (req, res) => {
-  const abs = safeJoin(req.query.path);
-  if (!abs) return deny(res);
-  try {
-    const st = await fs.promises.stat(abs);
-    if (st.isDirectory()) return res.status(400).json({ error: 'is a directory' });
-    if (st.size > 2 * 1024 * 1024) return res.status(413).json({ error: 'file too large' });
-    const data = await fs.promises.readFile(abs, 'utf8');
-    return res.json({ path: relOf(abs), content: data, size: st.size, mtime: st.mtimeMs });
-  } catch (e) { return fail(res, e); }
-});
-
-app.get('/api/fs/file', async (req, res) => {
-  const abs = safeJoin(req.query.path);
-  if (!abs) return deny(res);
-  try {
-    const st = await fs.promises.stat(abs);
-    if (st.isDirectory()) return res.status(400).json({ error: 'is a directory' });
-    res.type(MIME[path.extname(abs).toLowerCase()] || 'application/octet-stream');
-    res.set('Content-Disposition', 'inline; filename="' + path.basename(abs).replace(/"/g, '') + '"');
-    return await new Promise((resolve) => { const s = fs.createReadStream(abs); s.on('error', () => resolve()); s.pipe(res).on('finish', resolve); });
-  } catch (e) { return fail(res, e); }
-});
-
-app.post('/api/fs/write', async (req, res) => {
-  const abs = safeJoin(req.body && req.body.path);
-  if (!abs) return deny(res);
-  const content = typeof (req.body && req.body.content) === 'string' ? req.body.content : '';
-  try {
-    const st = await fs.promises.stat(path.dirname(abs));
-    if (!st.isDirectory()) return res.status(400).json({ error: 'parent is not a directory' });
-    await fs.promises.writeFile(abs, content.slice(0, 2 * 1024 * 1024), 'utf8');
-    return res.json({ path: relOf(abs), saved: true });
-  } catch (e) { return fail(res, e); }
-});
-
-app.post('/api/fs/create', async (req, res) => {
-  const dir = safeJoin((req.body && req.body.parent) || '/');
-  if (!dir) return deny(res);
-  const name = cleanName(req.body && req.body.name);
-  if (!name) return deny(res, 400);
-  const type = req.body.type === 'folder' ? 'folder' : 'file';
-  const target = path.join(dir, name);
-  try {
-    if (await fs.promises.stat(dir).then((s) => !s.isDirectory()).catch(() => true)) return res.status(400).json({ error: 'parent not a directory' });
-    if (type === 'folder') await fs.promises.mkdir(target); else await fs.promises.writeFile(target, '', 'utf8');
-    return res.json({ path: relOf(target), created: true });
-  } catch (e) { return fail(res, e); }
-});
-
-app.post('/api/fs/rename', async (req, res) => {
-  const abs = safeJoin(req.body && req.body.path);
-  if (!abs) return deny(res);
-  const name = cleanName(req.body && req.body.name);
-  if (!name || abs === ROOT) return deny(res, 400);
-  const dest = path.join(path.dirname(abs), name);
-  try {
-    await fs.promises.stat(abs);
-    await fs.promises.rename(abs, dest);
-    return res.json({ path: relOf(dest), renamed: true });
-  } catch (e) { return fail(res, e); }
-});
-
-app.post('/api/fs/delete', async (req, res) => {
-  const abs = safeJoin(req.body && req.body.path);
-  if (!abs || abs === ROOT) return deny(res);
-  try {
-    await fs.promises.stat(abs);
-    if (path.dirname(abs) === ROOT) { await rimraf(abs); return res.json({ deleted: true }); }
-    // to Trash keeps a manifest for restore
-    const trashDir = path.join(ROOT, '.Trash');
-    await fs.promises.mkdir(trashDir, { recursive: true });
-    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const tname = id + '__' + path.basename(abs);
-    await fs.promises.rename(abs, path.join(trashDir, tname));
-    await fs.promises.writeFile(path.join(trashDir, id + '.json'), JSON.stringify({ name: path.basename(abs), orig: relOf(abs), id, deletedAt: Date.now() }), 'utf8');
-    return res.json({ trashed: true, id });
-  } catch (e) { return fail(res, e); }
-});
-
-app.get('/api/trash', async (req, res) => {
-  const trashDir = path.join(ROOT, '.Trash');
-  try {
-    const files = (await fs.promises.readdir(trashDir)).filter((f) => f.endsWith('.json'));
-    const out = [];
-    for (const f of files) {
-      try { const m = JSON.parse(await fs.promises.readFile(path.join(trashDir, f), 'utf8')); const st = await fs.promises.stat(path.join(trashDir, m.id + '__' + m.name)).catch(() => null); out.push({ ...m, size: st ? st.size : 0, type: st && st.isDirectory() ? 'folder' : kindOf(m.name) }); } catch (e) { /* skip */ }
-    }
-    out.sort((a, b) => b.deletedAt - a.deletedAt);
-    return res.json({ items: out });
-  } catch (e) { return res.json({ items: [] }); }
-});
-
-app.post('/api/trash/restore', async (req, res) => {
-  const id = req.body && req.body.id;
-  if (!id || typeof id !== 'string' || /[/\\]/.test(id)) return deny(res, 400);
-  const trashDir = path.join(ROOT, '.Trash');
-  const metaP = path.join(trashDir, id + '.json');
-  try {
-    const m = JSON.parse(await fs.promises.readFile(metaP, 'utf8'));
-    const src = path.join(trashDir, id + '__' + m.name);
-    await fs.promises.stat(src);
-    const dest = safeJoin(m.orig);
-    if (!dest) return deny(res);
-    let final = dest;
-    await fs.promises.mkdir(path.dirname(final), { recursive: true });
-    if (fs.existsSync(final)) final = uniquePath(final);
-    await fs.promises.rename(src, final);
-    await fs.promises.unlink(metaP).catch(() => {});
-    return res.json({ restored: true, path: relOf(final) });
-  } catch (e) { return fail(res, e); }
-});
-
-app.post('/api/trash/empty', async (req, res) => {
-  const trashDir = path.join(ROOT, '.Trash');
-  try {
-    for (const f of await fs.promises.readdir(trashDir)) { const p = path.join(trashDir, f); await rimraf(p).catch(() => {}); }
-    return res.json({ emptied: true });
-  } catch (e) { return fail(res, e); }
-});
-
-// ---------- API: state (persistence across reloads) ----------
-app.get('/api/state', (req, res) => res.json(state));
-app.post('/api/state', (req, res) => {
-  const b = req.body || {};
-  if (Array.isArray(b.windows)) state.windows = b.windows.slice(0, 40);
-  if (b.settings && typeof b.settings === 'object') state.settings = { ...state.settings, ...b.settings };
-  if (Array.isArray(b.notes)) state.notes = b.notes.slice(0, 200);
-  saveState();
-  return res.json({ saved: true });
-});
-
-// ---------- static frontend + fallbacks ----------
-app.use(express.static(PUBLIC, { index: 'index.html', fallthrough: true }));
-app.get('*', (req, res, next) => {
-  if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'not found' });
-  return res.sendFile(path.join(PUBLIC, 'index.html'));
-});
-
-app.listen(PORT, HOST, () => console.log(`OpenOS listening on ${HOST}:${PORT} (root=${ROOT})`));
+app.get('/api/health',(req,res)=>res.json({ok:true,home:HOME}));
+app.listen(PORT,HOST,()=>console.log(`OpenOS listening on ${HOST}:${PORT} home=${HOME}`));
