@@ -15,13 +15,18 @@ ORGS = ["deepseek-ai","Qwen","zai-org","mistralai","meta-llama","google","moonsh
         "stepfun-ai","microsoft","internlm","recursivesi","Amazon-FMR","amazon","ibm-granite"]
 
 def fetch(org):
-    url = (f"https://huggingface.co/api/models?author={org}"
-           f"&pipeline_tag=text-generation&sort=createdAt&direction=-1&limit=50")
-    req = urllib.request.Request(url, headers={"User-Agent": "openos-bench-roster/1"})
-    try:
-        return json.load(urllib.request.urlopen(req, timeout=20))
-    except Exception:
-        return []
+    # Dec 9 fix: post-K3 flagships (Qwen4, Kimi K3.1-Pro, DS V4.1, MiniMax M3.1)
+    # are tagged image-text-to-text; a text-generation-only filter misses them.
+    out = []
+    for tag in ("text-generation", "image-text-to-text"):
+        url = (f"https://huggingface.co/api/models?author={org}"
+               f"&pipeline_tag={tag}&sort=createdAt&direction=-1&limit=50")
+        req = urllib.request.Request(url, headers={"User-Agent": "openos-bench-roster/1"})
+        try:
+            out += json.load(urllib.request.urlopen(req, timeout=20))
+        except Exception:
+            pass
+    return out
 
 def base_name(n):
     return re.sub(r"-(AWQ|GPTQ|GGUF|gguf|FP8|fp8|NVFP4|IQ\d\S*|BNB|bnb|MLX|Base|DFlash|DSpark|DFlash)$", "", n)
