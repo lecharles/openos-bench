@@ -217,6 +217,38 @@
         "pp": 4
       },
       "note": "Dec 9 retry after attempt-1 did-not-serve (sandbox wall) - supersedes the blocked line; densest boot on board (3224 nodes), single-boot band rule applies"
+    },
+    {
+      "id": "run-27-deepseek-v4-1-flash-1017",
+      "doc": "run-27-deepseek-v4-1-flash-1017.md",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "provider": "DeepSeek",
+      "color": "#38bdf8",
+      "struct": 78,
+      "legacy": false,
+      "axes": {
+        "vf": 4,
+        "af": 4,
+        "agent": null,
+        "pp": 4
+      },
+      "note": "batch 3 8/8 clean sweep; 5/5 dock frames + 396-769 reload growth beat GLM-5.4, lose run-21's spotlight-focus signal; +6 refresh delta vs run-06 answers that row's open question; single-boot band rule applies"
+    },
+    {
+      "id": "run-26-gemma-4-26b",
+      "doc": "run-26-gemma-4-26b.md",
+      "model": "Gemma-4-26B-A4B",
+      "provider": "Google",
+      "color": "#34a853",
+      "struct": 28,
+      "legacy": false,
+      "axes": {
+        "vf": 1,
+        "af": 2,
+        "agent": null,
+        "pp": 1
+      },
+      "note": "LOW-CONFIDENCE: session SIGKILLed ~82s in (exit 137, OOM suspected; :3000 port collision on record) - 3/8 scores an interrupted 411-LOC scaffold, not the model; retry supersedes with diff note; spotlight-green on 27 nodes is a probe artifact"
     }
   ],
   "categories": [
