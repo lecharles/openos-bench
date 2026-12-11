@@ -10,7 +10,7 @@
 | Metric | Result | Tier |
 |---|---|---|
 | **Struct click-path** | **88/100 (provisional)** - axes: visual-fidelity 5/5, app-functionality 4/5, perf/persistence 4/5; 685 DOM nodes + 132 icons at first sight, boot 4.9 s, 0 page errors | T1 `(struct)` |
-| **Neutral harness (8-check)** | **8/8 (100%) x2 boots** - clean sweep on BOTH the train boot and the publish boot; `spotlight.overlay-detect` green each time with `frame=true` + `focused-search=true` | T1 `(harness)` |
+| **Neutral harness (8-check)** | **8/8 (100%) x3 boots** - clean sweep on the train boot, the publish boot, and the Dec 10 morning re-run; `spotlight.overlay-detect` green each time with `frame=true` + `focused-search=true` | T1 `(harness)` |
 | Boot / shell | dom-nodes 577 (train boot) / 694 (publish boot, windows restored); menubar 1 candidate (canonical), dock 2 | T1 |
 | Apps | window-opens **6/6 unique frames** on both boots - board-best app-launch response, tied with run-05+ | T1 |
 | Persistence | survives-reload green; train boot delta 577→694 (state rehydration measurable); publish boot 694→694 (already-restored state, smaller signal) | T1 |
@@ -29,7 +29,7 @@
 
 ## Board position
 
-**88 (prov.) ties Kimi K3.1 for rank 1** - and it is the **cleanest sweep shape on the board**: 8/8 x2 boots + 6/6 app frames + both instrument passes' best shell geometry (menubar 1 candidate canonical). The overnight batch set the chase - MiniMax-M3.1-Flash landed 86 (rank 3) and revised M3 sits 84, so MiMo clears both MiniMax rows (+2/+4) while tying the November hold. The K3.1 tie is honest but qualified: K3.1's 88 is a *banded* ceiling re-confirmed over **three** boots under documented 80-92 doctrine; MiMo's 88 is a fresh single click-path pass that carries a drag red K3.1 shares plus a typed-text red it does not, and a spotlight-focus disagreement between the two instruments. Until a second click-path run settles the tie-break, both 88s sit at the top with different confidence profiles. Xiaomi enters the board at the Tier-1 ceiling on its first try, in ~50 minutes, with the richest committed self-report of any run (STATUS.md: security allow-lists verified via curl, 15-app inventory, 134/134 self-suite). [Rolling leaderboard](../comparisons/run-07-rolling-leaderboard.md).
+**88 (prov.) ties Kimi K3.1 for rank 1** - and it is the **cleanest sweep shape on the board**: 8/8 x3 boots + 6/6 app frames + both instrument passes' best shell geometry (menubar 1 candidate canonical). The overnight batch set the chase - MiniMax-M3.1-Flash landed 86 (rank 3) and revised M3 sits 84, so MiMo clears both MiniMax rows (+2/+4) while tying the November hold. The K3.1 tie is honest but qualified: K3.1's 88 is a *banded* ceiling re-confirmed over **three** boots under documented 80-92 doctrine; MiMo's 88 is a fresh single click-path pass that carries a drag red K3.1 shares plus a typed-text red it does not, and a spotlight-focus disagreement between the two instruments. Until a second click-path run settles the tie-break, both 88s sit at the top with different confidence profiles. Xiaomi enters the board at the Tier-1 ceiling on its first try, in ~50 minutes, with the richest committed self-report of any run (STATUS.md: security allow-lists verified via curl, 15-app inventory, 134/134 self-suite). [Rolling leaderboard](../comparisons/run-07-rolling-leaderboard.md).
 
 ## Read
 

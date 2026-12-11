@@ -1,14 +1,14 @@
 {
   "url": "http://localhost:3107/",
-  "when": "2026-12-10T01:02:01.446Z",
+  "when": "2026-12-10T16:30:06.545Z",
   "checks": {
     "boot.dom-nodes": {
       "pass": true,
-      "detail": "nodes=694"
+      "detail": "nodes=577"
     },
     "render.non-blank": {
       "pass": true,
-      "detail": "png=652915B bg=rgba(0, 0, 0, 0)"
+      "detail": "png=623057B bg=rgba(0, 0, 0, 0)"
     },
     "shell.menubar-region": {
       "pass": true,
@@ -28,7 +28,7 @@
     },
     "persistence.survives-reload": {
       "pass": true,
-      "detail": "nodes 694->694"
+      "detail": "nodes 577->694"
     },
     "stability.page-errors": {
       "pass": true,
@@ -36,12 +36,12 @@
     }
   },
   "screenshots": [
-    "eval/harness/results/run-07-mimo/00-boot.png",
-    "eval/harness/results/run-07-mimo/01-spotlight-attempt.png",
-    "eval/harness/results/run-07-mimo/02-dock-click-0.35.png",
-    "eval/harness/results/run-07-mimo/02-dock-click-0.5.png",
-    "eval/harness/results/run-07-mimo/02-dock-click-0.65.png",
-    "eval/harness/results/run-07-mimo/03-after-reload.png"
+    "/home/hermes/openos-bench/eval/harness/results/run-07-mimo/00-boot.png",
+    "/home/hermes/openos-bench/eval/harness/results/run-07-mimo/01-spotlight-attempt.png",
+    "/home/hermes/openos-bench/eval/harness/results/run-07-mimo/02-dock-click-0.35.png",
+    "/home/hermes/openos-bench/eval/harness/results/run-07-mimo/02-dock-click-0.5.png",
+    "/home/hermes/openos-bench/eval/harness/results/run-07-mimo/02-dock-click-0.65.png",
+    "/home/hermes/openos-bench/eval/harness/results/run-07-mimo/03-after-reload.png"
   ],
   "pageErrors": [],
   "summary": {

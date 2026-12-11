@@ -7,7 +7,7 @@ Same frozen task spec ([eval/task-spec.md](../../eval/task-spec.md)), same empty
 | Rank | Run | Model | Date | Struct /100 | Neutral harness | Operator (Tier 3) | Sessions |
 |---|---|---|---|---|---|---|---|
 | **1=** | 05 | **Kimi K3.1** (Moonshot) | Nov 26 | **88** (struct, prov. - banded, 80-92 top) | **8/8 x3 boots** | not yet walked | 1 × ~70 min |
-| **1=** | 07 | **MiMo v2.6-Pro** (Xiaomi) | Dec 9 | **88** (struct, prov. - fresh single click-path) | **8/8 x2 boots** + 6/6 app frames both | not yet walked | 1 × ~50 min |
+| **1=** | 07 | **MiMo v2.6-Pro** (Xiaomi) | Dec 9 | **88** (struct, prov. - fresh single click-path) | **8/8 x3 boots** + 6/6 app frames both | not yet walked | 1 × ~50 min |
 | 3 | 20 | MiniMax-M3.1-Flash (open weights) | Dec 10 | 86 (prov.) | 8/8 clean sweep | not yet walked | 1 × immediate-fire |
 | 4 | 04 | MiniMax-M3 | Nov 24 | 84 (revised; was 100 under v0.1) | 8/8 v0.1; reval v2 | not yet walked | 1 × ~65 min |
 | 5= | 21 | Qwen4-35B-A3B (open weights) | Dec 9 | 80 (prov.) | 8/8 clean sweep | not yet walked | 1 × immediate-fire |
@@ -29,7 +29,7 @@ Same frozen task spec ([eval/task-spec.md](../../eval/task-spec.md)), same empty
 | Dimension | MiMo (07) | K3.1 (05) | M3.1-Flash (20) | M3 (04) | Qwen4-A3B (21) |
 |---|---|---|---|---|---|
 | Struct /100 | **88 (prov.)** | **88 (prov., banded)** | 86 | 84 | 80 |
-| Neutral harness | **8/8 x2 boots** | 8/8 x3 boots | 8/8 x1 | 8/8 (v0.1 era) | 8/8 x1 |
+| Neutral harness | **8/8 x3 boots** | 8/8 x3 boots | 8/8 x1 | 8/8 (v0.1 era) | 8/8 x1 |
 | App-open frames | **6/6 both boots** | 12/13 dock-click | 5/5 | green | 5/5 |
 | Spotlight focus probe | green BOTH harness boots / red on click-path pass | flaked one boot | green all three signals | red twice (reval) | green (one boot) |
 | Window drag | red (measurable, no move) | red | n/c | green | green |
@@ -40,7 +40,7 @@ Same frozen task spec ([eval/task-spec.md](../../eval/task-spec.md)), same empty
 
 ## What the board says now
 
-Xiaomi debuts at the Tier-1 ceiling: **88 ties Kimi K3.1 for rank 1** and outcrops the overnight MiniMax-M3.1-Flash (86) - and run-07 posts the board's cleanest sweep shape: 8/8 on both boots, 6/6 unique app frames on both, canonical shell geometry, zero page errors, in ~50 minutes. The tie stays qualified rather than a coronation: K3.1's 88 was re-confirmed across three boots and banded under documented doctrine, while MiMo's is one click-path pass that also carries a drag red K3.1 shares and a typed-text red it does not, plus a cross-instrument spotlight-focus disagreement (green on both harness passes, red on the click-path pass). One second click-path run settles it; until then both 88s sit at the top with different confidence profiles.
+Xiaomi debuts at the Tier-1 ceiling: **88 ties Kimi K3.1 for rank 1** and outcrops the overnight MiniMax-M3.1-Flash (86) - and run-07 posts the board's cleanest sweep shape: 8/8 on three boots now (train + publish + Dec 10 re-run), 6/6 unique app frames on both scored boots, canonical shell geometry, zero page errors, in ~50 minutes. The tie stays qualified rather than a coronation: K3.1's 88 was re-confirmed across three boots and banded under documented doctrine, while MiMo's is one click-path pass that also carries a drag red K3.1 shares and a typed-text red it does not, plus a cross-instrument spotlight-focus disagreement (green on both harness passes, red on the click-path pass). One second click-path run settles it; until then both 88s sit at the top with different confidence profiles.
 
 Lineage context: three of the top four are now the December drop wave (MiMo 88, M3.1-Flash 86, M3 84 revised), with K3.1 the November hold. MiMo beats the earlier MiMo-class expectations and every API-path debut in the batch (Muse 70, Ergo 68) by double digits. The Dec 8 train jam (stale map id, not a provider outage) cost ~24 h, not quality - the fixed row published with the richest committed STATUS.md of any run. Tier-2 vision pass remains the gating instrument for the real ordering; the retry lane closed overnight (Flint + Mistral still did-not-serve, M4/Step-5 blocked, Gemma kill-void retry pending).
 
