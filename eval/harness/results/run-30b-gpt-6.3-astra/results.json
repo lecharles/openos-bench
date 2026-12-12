@@ -1,0 +1,52 @@
+{
+  "url": "http://127.0.0.1:3131/",
+  "when": "2026-12-12T16:54:38.469Z",
+  "checks": {
+    "boot.dom-nodes": {
+      "pass": true,
+      "detail": "nodes=337"
+    },
+    "render.non-blank": {
+      "pass": true,
+      "detail": "png=1857182B bg=rgb(41, 41, 84)"
+    },
+    "shell.menubar-region": {
+      "pass": true,
+      "detail": "candidates=1"
+    },
+    "shell.dock-region": {
+      "pass": true,
+      "detail": "candidates=1"
+    },
+    "spotlight.overlay-detect": {
+      "pass": false,
+      "detail": "frame=false dom-overlay=false focused-search=false"
+    },
+    "apps.window-opens": {
+      "pass": true,
+      "detail": "4/5 unique frames"
+    },
+    "persistence.survives-reload": {
+      "pass": true,
+      "detail": "nodes 337->534"
+    },
+    "stability.page-errors": {
+      "pass": true,
+      "detail": "errors=0"
+    }
+  },
+  "screenshots": [
+    "/home/hermes/openos-work/eval/harness/results/run-30b-gpt-6.3-astra/00-boot.png",
+    "/home/hermes/openos-work/eval/harness/results/run-30b-gpt-6.3-astra/01-spotlight-attempt.png",
+    "/home/hermes/openos-work/eval/harness/results/run-30b-gpt-6.3-astra/02-dock-click-0.35.png",
+    "/home/hermes/openos-work/eval/harness/results/run-30b-gpt-6.3-astra/02-dock-click-0.5.png",
+    "/home/hermes/openos-work/eval/harness/results/run-30b-gpt-6.3-astra/02-dock-click-0.65.png",
+    "/home/hermes/openos-work/eval/harness/results/run-30b-gpt-6.3-astra/03-after-reload.png"
+  ],
+  "pageErrors": [],
+  "summary": {
+    "passed": 7,
+    "total": 8,
+    "pct": 88
+  }
+}
