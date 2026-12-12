@@ -61,3 +61,7 @@ Label everywhere: **closed / API-only**. GPT-6.3 Astra was announced Dec 11 with
 - Roster: `eval/model-roster.md` row 30
 - X-lane chart targets: `charts/leaderboard.png`, `charts/by-category.png`, `charts/board.png`, `charts/cards/run-30-gpt-6.3-astra.png`
 - Raw: `https://raw.githubusercontent.com/lecharles/openos-bench/main/docs/runs/special-gpt63-astra/…`
+
+## Retry (run-30a2, fresh build)
+
+Fired 08:43:57 PT after the train freed, built 10m35s, exit 0. Harness **7/8** (spotlight red, 3rd consecutive), clickpath **76** (pp 4→5 via typed-text green; same shape otherwise). Two independent builds bracket the result at **72-76 (prov.)** - mid-board, behind the open leaders (88/88/86/84), ≈ GLM-5.4/Qwen4-Max band. Verdict unchanged; see [COMPARE.md](COMPARE.md) Table 3.
