@@ -3,6 +3,7 @@
 # Usage: run-worker.sh <provider/model> <path-to-run-dir>
 # Runs one autonomous overnight build session against the frozen task spec.
 set -euo pipefail
+set -a; [ -f "$HOME/.config/openos/gateway.env" ] && source "$HOME/.config/openos/gateway.env"; set +a
 MODEL="${1:?model id required}"
 RUNDIR="${2:?run dir required}"
 SPEC="$(cd "$(dirname "$0")" && pwd)/eval/task-spec.md"
