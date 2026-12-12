@@ -13,7 +13,7 @@ set -uo pipefail
 ROOT=/home/hermes/openos-work
 BUILDS=/home/hermes/openos-builds
 mkdir -p "$BUILDS"
-set -a; source "$HOME/secrets/classifier.env"; set +a
+set -a; source "$HOME/.config/openos/gateway.env"; set +a
 cd "$ROOT"
 
 NN=30

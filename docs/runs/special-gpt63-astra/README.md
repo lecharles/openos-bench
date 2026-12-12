@@ -11,7 +11,7 @@ Label everywhere: **closed / API-only**. GPT-6.3 Astra was announced Dec 11 with
 
 ## Provenance & route
 
-- Model: `openai/gpt-6.3-astra` on Vercel AI Gateway (bench provider #2, bench-scoped key). New listing since Dec 11 — siblings `gpt-6.3-astra-fast` also live; `gpt-6.2-astra` still on the catalog.
+- Model: `openai/gpt-6.3-astra` on the bench gateway provider (bench-scoped access). New listing since Dec 11 — siblings `gpt-6.3-astra-fast` also live; `gpt-6.2-astra` still on the catalog.
 - Chat probe Dec 12: `PONG`, gateway routing `finalProvider: openai`, real OpenAI response ids — not a fallback alias.
 - OpenCode map-id added + end-to-end PONG before fire (run-07 lesson).
 
