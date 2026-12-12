@@ -2,7 +2,7 @@
   "_meta": {
     "source": "Tier-1 struct click-path axes (eval/harness/results/*/evaluator.json) + published struct scores from docs/runs/*.md; agent/vps-apps axis is vision-tier pending for every run",
     "scale": "axes stored as score5/5, rendered normalized to 0-100; struct is the published /100 headline",
-    "updated": "2026-12-10"
+    "updated": "2026-12-12"
   },
   "runs": [
     {
@@ -263,6 +263,21 @@
         "pp": 1
       },
       "note": "LOW-CONFIDENCE: session SIGKILLed ~82s in (exit 137, OOM suspected; :3000 port collision on record) - 3/8 scores an interrupted 411-LOC scaffold, not the model; retry supersedes with diff note; spotlight-green on 27 nodes is a probe artifact"
+    },
+    {
+      "id": "run-30-gpt-6.3-astra",
+      "doc": "run-30-gpt-6.3-astra.md",
+      "model": "GPT-6.3 Astra (closed ref)",
+      "provider": "OpenAI",
+      "color": "#0a7d64",
+      "struct": 72,
+      "closed": true,
+      "axes": {
+        "vf": 4,
+        "af": 3,
+        "agent": null,
+        "pp": 4
+      }
     }
   ],
   "categories": [

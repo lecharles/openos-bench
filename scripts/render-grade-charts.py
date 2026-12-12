@@ -68,6 +68,7 @@ def card(run, ax=None, compact=False):
                     fontsize=11 if compact else 13, fontweight="bold")
 
     tag = " (legacy)" if run.get("legacy") else ""
+    tag += "  [closed ref]" if run.get("closed") else ""
     title = f'{run["model"]}  -  struct {run["struct"]}/100{tag}{"  (challenged)" if run.get("challenged") else ""}'
     sub = f'OpenOS Bench  -  {run["provider"]}  -  {run["id"]}'
     ax.set_title(title if not compact else title,
@@ -122,10 +123,13 @@ vals = [r["struct"] for r in RUNS]
 bars = ax.bar(range(len(RUNS)), vals, width=0.66,
               color=[r["color"] for r in RUNS], edgecolor="none", zorder=3)
 for i, r in enumerate(RUNS):
+    if r.get("closed"):
+        bars[i].set_hatch("//")
+        bars[i].set_edgecolor("#ffffff")
     ax.text(i, r["struct"] + 2, str(r["struct"]), ha="center",
             fontsize=12, fontweight="bold")
 ax.set_xticks(range(len(RUNS)))
-ax.set_xticklabels([f'{r["model"]}\n{r["provider"]}' for r in RUNS], fontsize=8.5)
+ax.set_xticklabels([f'{r["model"]}\n{r["provider"]}' + ("  [closed ref]" if r.get("closed") else "") for r in RUNS], fontsize=8.5)
 ax.set_ylim(0, 112)
 ax.set_yticks([0, 25, 50, 75, 100])
 ax.set_title("OpenOS Bench - struct score /100 (higher is better)",
@@ -166,8 +170,9 @@ for run in reversed(RUNS):  # weakest first so leaders draw on top (RUNS is stru
     if not ok:
         continue
     col = BY_COLOR.get(run["id"], run["color"])
-    ax.plot(xs, pts, color=col, lw=2.2, zorder=3,
-            marker="o", ms=6, mfc="white", mec=col, mew=2)
+    closed = bool(run.get("closed"))
+    ax.plot(xs, pts, color=col, lw=2.2, zorder=3, ls="--" if closed else "-",
+            marker="s" if closed else "o", ms=6, mfc="white", mec=col, mew=2)
     series.append((run, pts, col))
 # inline end labels with vertical collision spreading (AA-style)
 MIN_GAP = 4.5  # data units on the 0-108 axis
@@ -179,7 +184,7 @@ for i in range(1, len(ys)):
 for (run, pts, col), ly in zip(series_sorted, ys):
     if abs(ly - pts[-1]) > 1.5:
         ax.plot([xs[-1] + 0.06, xs[-1] + 0.12], [pts[-1], ly], color=col, lw=0.8, alpha=0.55, zorder=2)
-    ax.text(xs[-1] + 0.16, ly, f'{run["model"]}  ({run["struct"]}){"  CHALLENGED" if run.get("challenged") else ""}',
+    ax.text(xs[-1] + 0.16, ly, f'{run["model"]}  ({run["struct"]}){"  CHALLENGED" if run.get("challenged") else ""}{"  CLOSED REF" if run.get("closed") else ""}',
             fontsize=10, fontweight="bold", color=col, va="center", zorder=4)
 f.text(0.012, 0.985, "OpenOS Bench - all published results\nTier-1 struct axes, normalized 0-100 - "
        "last column = published struct /100\nAgent/VPS apps pending vision tier for every run - excluded",

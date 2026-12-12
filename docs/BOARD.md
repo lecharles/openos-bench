@@ -43,6 +43,12 @@ revision so far is MiniMax-M3 below.
 | 16 | **LongCat-2.5** | **48** | 5/8 | Four reds: under-threshold boot (100 DOM), no spotlight, 1/5 apps unique, persistence dead (100→100 nodes) + 2 page errors. Meituan's cat is a chat model cosplaying as an agent. |
 | 17 | **Gemma-4-26B-A4B** (open weights) | **28** ⚠ | 3/8 | **Board floor, low-confidence:** session SIGKILLed ~82 s into a 105-min timebox (exit 137, OOM suspected; a non-bench service also squatted :3000 and crashed its in-session boots). 3/8 scores a 411-LOC interrupted scaffold, not the model - retry supersedes this row. Its all-green spotlight probe on a 27-node page is the batch's best evidence that overlay-detect needs the v3 DOM-oracle treatment. [Story](runs/run-26-gemma-4-26b.md). |
 
+## Closed-frontier reference (Dec 12 special case - not an OSS ranking entry)
+
+| Ref | Model | Struct | Harness | Why that number / why it matters |
+|---|---|---|---|---|
+| ✦ | **OpenAI GPT-6.3 Astra** (API-only, GA Dec 11) - operator-ordered reference point | **72 (prov.)** | 7/8 x2 boots | The first closed frontier model to run the identical frozen task + instruments. Lands mid-board: below the open leaders K3.1/MiMo (88), M3.1-Flash (86), M3 (84); ≈ GLM-5.4 (76) / Qwen4-Max (74). Wins on velocity (**7m08s served build - ~10x faster than the 50-105 min open band**) and process rigor (only run that shipped its own smoke suite + documented sandboxed-FS security probe); loses the Spotlight triple-signal on both boots and both instruments, 4/5 app frames, and is the only board run with the typed-text persistence probe red. **This is data, not a leaderboard row - kept out of the OSS ranking above.** [Story + section-by-section comparison table + screenshot galleries](runs/run-30-gpt-6.3-astra.md). Retry build (run-30a2) in flight; results append to the story. |
+
 ## In flight
 
 - **Published Dec 10 morning train:** run 07 MiMo v2.6-Pro (Go-key row, Dec 8 jam cleared) - graded **88** (prov.), ties rank 1; [story](runs/run-07-mimo.md).

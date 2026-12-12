@@ -1,0 +1,1360 @@
+{
+ "Kimi K3 (GA)": {
+  "struct": 80,
+  "lab": "Moonshot",
+  "kind": "oss",
+  "note": "legacy v0.1 instrument (21-app era)",
+  "dir": "run-01-kimi-k3",
+  "gates": {},
+  "steps": {
+   "1-first-sight": {
+    "dom": 454,
+    "bootMs": 4927,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 96
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": false
+   },
+   "5-spotlight": {
+    "frameChanged": false
+   },
+   "6-spotlight-launch": {
+    "frameChanged": false
+   },
+   "4-launchpad": {
+    "frameChanged": true
+   },
+   "7-context-menu": {
+    "frameChanged": true
+   },
+   "8-persistence": {
+    "typed": true,
+    "survived": false
+   },
+   "9-performance": {
+    "bootMs": 4927,
+    "pageErrors": 0,
+    "sampleShotBytes": 1343827
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 5,
+   "app-functionality-30": 3,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 4
+  },
+  "prov": 80,
+  "bootMs": 4927,
+  "shots": {
+   "boot": "run-01-kimi-k3/step01-boot.png",
+   "spotlight": "run-01-kimi-k3/step04-spotlight.png"
+  },
+  "clickpath_dir": "run-01-kimi-k3"
+ },
+ "GLM-5.3": {
+  "struct": 72,
+  "lab": "Z.ai",
+  "kind": "oss",
+  "note": "",
+  "dir": "run-02-glm-5.3",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=1834"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=341208B bg=rgb(12, 12, 14)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=2"
+   },
+   "spotlight.overlay-detect": {
+    "pass": false,
+    "detail": "frame changed after \u2318-Space"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "4/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 1834->1834"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {
+   "1-first-sight": {
+    "dom": 1824,
+    "bootMs": 5579,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 222
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": false
+   },
+   "5-spotlight": {
+    "frameChanged": false
+   },
+   "6-spotlight-launch": {
+    "frameChanged": false
+   },
+   "4-launchpad": {
+    "frameChanged": false
+   },
+   "7-context-menu": {
+    "frameChanged": true
+   },
+   "8-persistence": {
+    "typed": true,
+    "survived": false
+   },
+   "9-performance": {
+    "bootMs": 5579,
+    "pageErrors": 0,
+    "sampleShotBytes": 341167
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 4,
+   "app-functionality-30": 3,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 4
+  },
+  "prov": 72,
+  "bootMs": 5579,
+  "shots": {
+   "boot": "run-02-glm-5.3/step01-boot.png",
+   "spotlight": "run-02-glm-5.3/step04-spotlight.png"
+  },
+  "clickpath_dir": "run-02-glm-5.3"
+ },
+ "Qwen3.8-Max": {
+  "struct": 72,
+  "lab": "Alibaba",
+  "kind": "oss",
+  "note": "",
+  "dir": "run-03-qwen3.8-max",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=870"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=748388B bg=rgb(0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=2"
+   },
+   "spotlight.overlay-detect": {
+    "pass": false,
+    "detail": "frame changed after \u2318-Space"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "10/14 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 870->870"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {
+   "1-first-sight": {
+    "dom": 859,
+    "bootMs": 4839,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 108
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": false
+   },
+   "5-spotlight": {
+    "frameChanged": false
+   },
+   "6-spotlight-launch": {
+    "frameChanged": false
+   },
+   "4-launchpad": {
+    "frameChanged": false
+   },
+   "7-context-menu": {
+    "frameChanged": true
+   },
+   "8-persistence": {
+    "typed": true,
+    "survived": false
+   },
+   "9-performance": {
+    "bootMs": 4839,
+    "pageErrors": 0,
+    "sampleShotBytes": 748388
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 4,
+   "app-functionality-30": 3,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 4
+  },
+  "prov": 72,
+  "bootMs": 4839,
+  "shots": {
+   "boot": "run-03-qwen3.8-max/step01-boot.png",
+   "spotlight": "run-03-qwen3.8-max/step04-spotlight.png",
+   "reload": "run-03-qwen3.8-max/step08-after-reload.png",
+   "drag": "run-03-qwen3.8-max/step03-after-drag.png",
+   "launchpad": "run-03-qwen3.8-max/step06-launchpad.png"
+  },
+  "clickpath_dir": "run-03-qwen3.8-max"
+ },
+ "MiniMax M3": {
+  "struct": 84,
+  "lab": "MiniMax",
+  "kind": "oss",
+  "note": "v0.1-era; reval band 80-92",
+  "dir": "run-04-minimax-m3",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=726"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=631037B bg=rgb(11, 11, 14)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=2"
+   },
+   "spotlight.overlay-detect": {
+    "pass": true,
+    "detail": "frame changed after \u2318-Space"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "6/6 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 726->726"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {
+   "1-first-sight": {
+    "dom": 715,
+    "bootMs": 5014,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 78
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": true
+   },
+   "5-spotlight": {
+    "frameChanged": true
+   },
+   "6-spotlight-launch": {
+    "frameChanged": true
+   },
+   "4-launchpad": {
+    "frameChanged": true
+   },
+   "7-context-menu": {
+    "frameChanged": true
+   },
+   "8-persistence": {
+    "typed": true,
+    "survived": true
+   },
+   "9-performance": {
+    "bootMs": 5014,
+    "pageErrors": 0,
+    "sampleShotBytes": 631037
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 5,
+   "app-functionality-30": 5,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 5
+  },
+  "prov": 100,
+  "bootMs": 5014,
+  "shots": {
+   "boot": "run-04-minimax-m3/step01-boot.png",
+   "spotlight": "run-04-minimax-m3/step04-spotlight.png",
+   "reload": "run-04-minimax-m3/step08-after-reload.png",
+   "drag": "run-04-minimax-m3/step03-after-drag.png",
+   "launchpad": "run-04-minimax-m3/step06-launchpad.png"
+  },
+  "clickpath_dir": "run-04-minimax-m3"
+ },
+ "Kimi K3.1": {
+  "struct": 88,
+  "lab": "Moonshot",
+  "kind": "oss",
+  "note": "rank-1; flaky spotlight probe caveat",
+  "dir": "run-05-kimi-k3.1",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=619"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=992187B bg=rgba(0, 0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=2"
+   },
+   "spotlight.overlay-detect": {
+    "pass": true,
+    "detail": "frame=false dom-overlay=true focused-search=false"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "4/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 619->925"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {
+   "1-first-sight": {
+    "dom": 1564,
+    "bootMs": 5062,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 179
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": false
+   },
+   "5-spotlight": {
+    "frameChanged": true,
+    "domOverlay": true,
+    "focusedSearch": true
+   },
+   "6-spotlight-launch": {
+    "frameChanged": true
+   },
+   "4-launchpad": {
+    "frameChanged": true
+   },
+   "7-context-menu": {
+    "frameChanged": true
+   },
+   "8-persistence": {
+    "typed": true,
+    "survived": false
+   },
+   "9-performance": {
+    "bootMs": 5062,
+    "pageErrors": 0,
+    "sampleShotBytes": 1029564
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 5,
+   "app-functionality-30": 4,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 4
+  },
+  "prov": 88,
+  "bootMs": 5062,
+  "shots": {
+   "boot": "run-05-kimi-k3.1/clickpath/step01-boot.png",
+   "spotlight": "run-05-kimi-k3.1/clickpath/step04-spotlight.png",
+   "reload": "run-05-kimi-k3.1/clickpath/step08-after-reload.png",
+   "drag": "run-05-kimi-k3.1/clickpath/step03-after-drag.png",
+   "launchpad": "run-05-kimi-k3.1/clickpath/step06-launchpad.png"
+  },
+  "clickpath_dir": "run-05-kimi-k3.1/clickpath"
+ },
+ "GLM-5.4": {
+  "struct": 76,
+  "lab": "Z.ai",
+  "kind": "oss",
+  "note": "",
+  "dir": "run-05-glm-5.4",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=864"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=270653B bg=rgb(0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "spotlight.overlay-detect": {
+    "pass": true,
+    "detail": "frame=false dom-overlay=true focused-search=false"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "4/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 864->1784"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {
+   "1-first-sight": {
+    "dom": 848,
+    "bootMs": 4957,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 146
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": false
+   },
+   "5-spotlight": {
+    "frameChanged": true,
+    "domOverlay": true,
+    "focusedSearch": true
+   },
+   "6-spotlight-launch": {
+    "frameChanged": false
+   },
+   "4-launchpad": {
+    "frameChanged": false
+   },
+   "7-context-menu": {
+    "frameChanged": true
+   },
+   "8-persistence": {
+    "typed": true,
+    "survived": true
+   },
+   "9-performance": {
+    "bootMs": 4957,
+    "pageErrors": 0,
+    "sampleShotBytes": 270697
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 4,
+   "app-functionality-30": 3,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 5
+  },
+  "prov": 76,
+  "bootMs": 4957,
+  "shots": {
+   "boot": "run-05-glm-5.4/step01-boot.png",
+   "spotlight": "run-05-glm-5.4/step04-spotlight.png",
+   "reload": "run-05-glm-5.4/step08-after-reload.png",
+   "drag": "run-05-glm-5.4/step03-after-drag.png",
+   "launchpad": "run-05-glm-5.4/step06-launchpad.png"
+  },
+  "clickpath_dir": "run-05-glm-5.4"
+ },
+ "DeepSeek-V4.1-Flash": {
+  "struct": 72,
+  "lab": "DeepSeek",
+  "kind": "oss",
+  "note": "",
+  "dir": "run-06-deepseek-v4.1-flash",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=1834"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=263920B bg=rgb(12, 12, 14)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=2"
+   },
+   "spotlight.overlay-detect": {
+    "pass": true,
+    "detail": "frame=false dom-overlay=true focused-search=true"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "4/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 1834->1834"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {
+   "1-first-sight": {
+    "dom": 1824,
+    "bootMs": 5257,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 276
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": false
+   },
+   "5-spotlight": {
+    "frameChanged": false,
+    "domOverlay": true,
+    "focusedSearch": false
+   },
+   "6-spotlight-launch": {
+    "frameChanged": false
+   },
+   "4-launchpad": {
+    "frameChanged": false
+   },
+   "7-context-menu": {
+    "frameChanged": true
+   },
+   "8-persistence": {
+    "typed": true,
+    "survived": false
+   },
+   "9-performance": {
+    "bootMs": 5257,
+    "pageErrors": 0,
+    "sampleShotBytes": 263920
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 4,
+   "app-functionality-30": 3,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 4
+  },
+  "prov": 72,
+  "bootMs": 5257,
+  "shots": {
+   "boot": "run-06-deepseek-v4.1-flash/clickpath/step01-boot.png",
+   "spotlight": "run-06-deepseek-v4.1-flash/clickpath/step04-spotlight.png",
+   "reload": "run-06-deepseek-v4.1-flash/clickpath/step08-after-reload.png",
+   "drag": "run-06-deepseek-v4.1-flash/clickpath/step03-after-drag.png",
+   "launchpad": "run-06-deepseek-v4.1-flash/clickpath/step06-launchpad.png"
+  },
+  "clickpath_dir": "run-06-deepseek-v4.1-flash/clickpath"
+ },
+ "MiMo v2.6-Pro": {
+  "struct": 88,
+  "lab": "Xiaomi",
+  "kind": "oss",
+  "note": "rank-1 tie; 8/8 x2 boots",
+  "dir": "run-07-mimo",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=577"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=623057B bg=rgba(0, 0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=2"
+   },
+   "spotlight.overlay-detect": {
+    "pass": true,
+    "detail": "frame=true dom-overlay=false focused-search=true"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "6/6 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 577->694"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {
+   "1-first-sight": {
+    "dom": 685,
+    "bootMs": 4887,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 132
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": false
+   },
+   "5-spotlight": {
+    "frameChanged": true,
+    "domOverlay": false,
+    "focusedSearch": false
+   },
+   "6-spotlight-launch": {
+    "frameChanged": true
+   },
+   "4-launchpad": {
+    "frameChanged": true
+   },
+   "7-context-menu": {
+    "frameChanged": true
+   },
+   "8-persistence": {
+    "typed": true,
+    "survived": false
+   },
+   "9-performance": {
+    "bootMs": 4887,
+    "pageErrors": 0,
+    "sampleShotBytes": 654104
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 5,
+   "app-functionality-30": 4,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 4
+  },
+  "prov": 88,
+  "bootMs": 4887,
+  "shots": {
+   "boot": "run-07-mimo/clickpath/step01-boot.png",
+   "spotlight": "run-07-mimo/clickpath/step04-spotlight.png",
+   "reload": "run-07-mimo/clickpath/step08-after-reload.png",
+   "drag": "run-07-mimo/clickpath/step03-after-drag.png",
+   "launchpad": "run-07-mimo/clickpath/step06-launchpad.png"
+  },
+  "clickpath_dir": "run-07-mimo/clickpath"
+ },
+ "Kimi-K2.7-Code": {
+  "struct": 64,
+  "lab": "Moonshot",
+  "kind": "oss",
+  "note": "pre-K3 specialist control",
+  "dir": "run-08-kimi-k2.7-code",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=154"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=589848B bg=rgb(0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=2"
+   },
+   "spotlight.overlay-detect": {
+    "pass": false,
+    "detail": "frame changed after \u2318-Space"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "3/6 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 154->154"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {
+   "1-first-sight": {
+    "dom": 147,
+    "bootMs": 4731,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 38
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": false
+   },
+   "5-spotlight": {
+    "frameChanged": true
+   },
+   "6-spotlight-launch": {
+    "frameChanged": false
+   },
+   "4-launchpad": {
+    "frameChanged": false
+   },
+   "7-context-menu": {
+    "frameChanged": false
+   },
+   "8-persistence": {
+    "typed": true,
+    "survived": false
+   },
+   "9-performance": {
+    "bootMs": 4731,
+    "pageErrors": 0,
+    "sampleShotBytes": 589848
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 3,
+   "app-functionality-30": 3,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 4
+  },
+  "prov": 64,
+  "bootMs": 4731,
+  "shots": {
+   "boot": "run-08-kimi-k2.7-code/step01-boot.png",
+   "spotlight": "run-08-kimi-k2.7-code/step04-spotlight.png",
+   "reload": "run-08-kimi-k2.7-code/step08-after-reload.png",
+   "drag": "run-08-kimi-k2.7-code/step03-after-drag.png",
+   "launchpad": "run-08-kimi-k2.7-code/step06-launchpad.png"
+  },
+  "clickpath_dir": "run-08-kimi-k2.7-code"
+ },
+ "LongCat-2.5": {
+  "struct": 48,
+  "lab": "Meituan",
+  "kind": "oss",
+  "note": "board floor",
+  "dir": "run-9-longcat-2-5",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": false,
+    "detail": "nodes=100"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=925270B bg=rgb(5, 6, 10)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "spotlight.overlay-detect": {
+    "pass": false,
+    "detail": "frame=false dom-overlay=false focused-search=false"
+   },
+   "apps.window-opens": {
+    "pass": false,
+    "detail": "1/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": false,
+    "detail": "nodes 100->100"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=2"
+   }
+  },
+  "steps": {},
+  "axes": {},
+  "prov": null,
+  "bootMs": null,
+  "shots": {
+   "boot": "run-9-longcat-2-5/00-boot.png",
+   "spotlight": "run-9-longcat-2-5/01-spotlight-attempt.png",
+   "reload": "run-9-longcat-2-5/03-after-reload.png"
+  }
+ },
+ "Amazon Ergo 1.0": {
+  "struct": 68,
+  "lab": "Amazon",
+  "kind": "oss*",
+  "note": "open weights + closed-hosted parity row",
+  "dir": "run-13-amazon-ergo-1-0",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=168"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=1085904B bg=rgba(0, 0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=3"
+   },
+   "spotlight.overlay-detect": {
+    "pass": false,
+    "detail": "frame=false dom-overlay=false focused-search=false"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "4/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 168->262"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {},
+  "axes": {},
+  "prov": null,
+  "bootMs": null,
+  "shots": {
+   "boot": "run-13-amazon-ergo-1-0/00-boot.png",
+   "spotlight": "run-13-amazon-ergo-1-0/01-spotlight-attempt.png",
+   "reload": "run-13-amazon-ergo-1-0/03-after-reload.png"
+  }
+ },
+ "Qwen4-Max": {
+  "struct": 74,
+  "lab": "Alibaba",
+  "kind": "oss",
+  "note": "",
+  "dir": "run-17-qwen4-max",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=486"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=632007B bg=rgb(0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=2"
+   },
+   "spotlight.overlay-detect": {
+    "pass": false,
+    "detail": "frame=false dom-overlay=false focused-search=false"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "4/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 486->985"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {},
+  "axes": {},
+  "prov": null,
+  "bootMs": null,
+  "shots": {
+   "boot": "run-17-qwen4-max/00-boot.png",
+   "spotlight": "run-17-qwen4-max/01-spotlight-attempt.png",
+   "reload": "run-17-qwen4-max/03-after-reload.png"
+  }
+ },
+ "Muse Ember 1.1": {
+  "struct": 70,
+  "lab": "Meta",
+  "kind": "closed",
+  "note": "prior closed/API-only reference",
+  "dir": "run-18-muse-ember-1-1",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=177"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=163747B bg=rgb(0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "spotlight.overlay-detect": {
+    "pass": false,
+    "detail": "frame=false dom-overlay=false focused-search=false"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "4/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 177->177"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {},
+  "axes": {},
+  "prov": null,
+  "bootMs": null,
+  "shots": {
+   "boot": "run-18-muse-ember-1-1/00-boot.png",
+   "spotlight": "run-18-muse-ember-1-1/01-spotlight-attempt.png",
+   "reload": "run-18-muse-ember-1-1/03-after-reload.png"
+  }
+ },
+ "MiniMax M3.1-Flash": {
+  "struct": 86,
+  "lab": "MiniMax",
+  "kind": "oss",
+  "note": "",
+  "dir": "run-20-minimax-m3-1-flash",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=3224"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=979215B bg=rgb(236, 238, 241)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=3"
+   },
+   "spotlight.overlay-detect": {
+    "pass": true,
+    "detail": "frame=true dom-overlay=true focused-search=true"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "5/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 3224->3301"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {},
+  "axes": {},
+  "prov": null,
+  "bootMs": null,
+  "shots": {
+   "boot": "run-20-minimax-m3-1-flash/00-boot.png",
+   "spotlight": "run-20-minimax-m3-1-flash/01-spotlight-attempt.png",
+   "reload": "run-20-minimax-m3-1-flash/03-after-reload.png"
+  }
+ },
+ "Qwen4-35B-A3B": {
+  "struct": 80,
+  "lab": "Alibaba",
+  "kind": "oss",
+  "note": "",
+  "dir": "run-21-qwen4-35b-a3b",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=906"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=187274B bg=rgb(0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=2"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "spotlight.overlay-detect": {
+    "pass": true,
+    "detail": "frame=true dom-overlay=false focused-search=true"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "5/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 906->1292"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {},
+  "axes": {},
+  "prov": null,
+  "bootMs": null,
+  "shots": {
+   "boot": "run-21-qwen4-35b-a3b/00-boot.png",
+   "spotlight": "run-21-qwen4-35b-a3b/01-spotlight-attempt.png",
+   "reload": "run-21-qwen4-35b-a3b/03-after-reload.png"
+  }
+ },
+ "Gemma-4-26B": {
+  "struct": 28,
+  "lab": "Google",
+  "kind": "oss",
+  "note": "kill-void: scores interrupted scaffold",
+  "dir": "run-26-gemma-4-26b",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": false,
+    "detail": "nodes=27"
+   },
+   "render.non-blank": {
+    "pass": false,
+    "detail": "png=10540B bg=rgba(0, 0, 0, 0)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": false,
+    "detail": "candidates=0"
+   },
+   "spotlight.overlay-detect": {
+    "pass": true,
+    "detail": "frame=true dom-overlay=true focused-search=true"
+   },
+   "apps.window-opens": {
+    "pass": false,
+    "detail": "2/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": false,
+    "detail": "nodes 27->27"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {},
+  "axes": {},
+  "prov": null,
+  "bootMs": null,
+  "shots": {
+   "boot": "run-26-gemma-4-26b/00-boot.png",
+   "spotlight": "run-26-gemma-4-26b/01-spotlight-attempt.png",
+   "reload": "run-26-gemma-4-26b/03-after-reload.png"
+  }
+ },
+ "DS-V4.1-Flash-1017": {
+  "struct": 78,
+  "lab": "DeepSeek",
+  "kind": "oss",
+  "note": "",
+  "dir": "run-27-deepseek-v4.1-flash-1017",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": ""
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": ""
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": ""
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": ""
+   },
+   "spotlight.overlay-detect": {
+    "pass": true,
+    "detail": ""
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": ""
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": ""
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": ""
+   }
+  },
+  "steps": {},
+  "axes": {},
+  "prov": null,
+  "bootMs": null,
+  "shots": {},
+  "spotlight_partial": true
+ },
+ "GPT-6.3 Astra": {
+  "struct": 72,
+  "lab": "OpenAI",
+  "kind": "closed",
+  "note": "SPECIAL: closed-frontier reference",
+  "dir": "run-30-gpt-6.3-astra",
+  "gates": {
+   "boot.dom-nodes": {
+    "pass": true,
+    "detail": "nodes=446"
+   },
+   "render.non-blank": {
+    "pass": true,
+    "detail": "png=1341495B bg=rgb(40, 70, 108)"
+   },
+   "shell.menubar-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "shell.dock-region": {
+    "pass": true,
+    "detail": "candidates=1"
+   },
+   "spotlight.overlay-detect": {
+    "pass": false,
+    "detail": "frame=false dom-overlay=false focused-search=false"
+   },
+   "apps.window-opens": {
+    "pass": true,
+    "detail": "4/5 unique frames"
+   },
+   "persistence.survives-reload": {
+    "pass": true,
+    "detail": "nodes 446->690"
+   },
+   "stability.page-errors": {
+    "pass": true,
+    "detail": "errors=0"
+   }
+  },
+  "steps": {
+   "1-first-sight": {
+    "dom": 683,
+    "bootMs": 5021,
+    "shellTop": true,
+    "shellBottom": true,
+    "iconCount": 163
+   },
+   "2-app-open": {
+    "frameChanged": true
+   },
+   "3-drag": {
+    "measurable": true,
+    "moved": false
+   },
+   "5-spotlight": {
+    "frameChanged": false,
+    "domOverlay": false,
+    "focusedSearch": false
+   },
+   "6-spotlight-launch": {
+    "frameChanged": false
+   },
+   "4-launchpad": {
+    "frameChanged": false
+   },
+   "7-context-menu": {
+    "frameChanged": true
+   },
+   "8-persistence": {
+    "typed": false,
+    "survived": false
+   },
+   "9-performance": {
+    "bootMs": 5021,
+    "pageErrors": 0,
+    "sampleShotBytes": 1290716
+   }
+  },
+  "axes": {
+   "visual-fidelity-30": 4,
+   "app-functionality-30": 3,
+   "agent-vps-apps-25": 0,
+   "performance-persistence-15": 4
+  },
+  "prov": 72,
+  "bootMs": 5021,
+  "shots": {
+   "boot": "run-30-gpt-6.3-astra/00-boot.png",
+   "spotlight": "run-30-gpt-6.3-astra/01-spotlight-attempt.png",
+   "reload": "run-30-gpt-6.3-astra/03-after-reload.png"
+  },
+  "clickpath_dir": "run-30-gpt-6.3-astra-clickpath",
+  "boot2": {
+   "gates": {
+    "boot.dom-nodes": true,
+    "render.non-blank": true,
+    "shell.menubar-region": true,
+    "shell.dock-region": true,
+    "spotlight.overlay-detect": false,
+    "apps.window-opens": true,
+    "persistence.survives-reload": true,
+    "stability.page-errors": true
+   },
+   "steps": {
+    "1-first-sight": {
+     "dom": 683,
+     "bootMs": 5368,
+     "shellTop": true,
+     "shellBottom": true,
+     "iconCount": 163
+    },
+    "2-app-open": {
+     "frameChanged": true
+    },
+    "3-drag": {
+     "measurable": true,
+     "moved": false
+    },
+    "5-spotlight": {
+     "frameChanged": false,
+     "domOverlay": false,
+     "focusedSearch": false
+    },
+    "6-spotlight-launch": {
+     "frameChanged": false
+    },
+    "4-launchpad": {
+     "frameChanged": false
+    },
+    "7-context-menu": {
+     "frameChanged": true
+    },
+    "8-persistence": {
+     "typed": false,
+     "survived": false
+    },
+    "9-performance": {
+     "bootMs": 5368,
+     "pageErrors": 0,
+     "sampleShotBytes": 1290812
+    }
+   },
+   "prov": 72
+  }
+ }
+}
