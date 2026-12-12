@@ -12,8 +12,8 @@ mkdir -p "$LOGDIR"
 action="${1:-start-next}"
 
 if [ "$action" = "start-next" ]; then
-  # skip if a worker session is already alive
-  if tmux ls 2>/dev/null | grep -q '^openos-run'; then echo "[train] worker already running, skip"; exit 0; fi
+  # skip if a worker session is already alive (either tmux server, post Dec 12 split)
+  if tmux ls 2>/dev/null | grep -q '^openos-run' || sudo -u hermes -H tmux ls 2>/dev/null | grep -q '^openos-run'; then echo "[train] worker already running, skip"; exit 0; fi
   # Dec 8 reconciliation: gateway immediate-fire batches run in the worker lane (own tmux + clone);
   # never start a Go-key build while one is alive - one concurrent build, always.
   if pgrep -f "scripts/fire-immediate" >/dev/null; then echo "[train] gateway batch alive, skip"; exit 0; fi
@@ -41,7 +41,13 @@ if [ "$action" = "start-next" ]; then
     keyid="opencode-go/$slug"
   fi
   echo "[train] starting run $run ($model) -> $rundir"
-  tmux new-session -d -s "openos-run$run" "bash $REPO/run-worker.sh '$keyid' '$rundir' 2>&1 | tee $LOGDIR/run-$run-$slug.log"
+  # Dec 12: gateway-routed ids (vercel-gateway/*) only exist in the worker user's
+  # opencode config + key; Go-key ids run under the cron user. Pick the runner by provider.
+  case "$keyid" in
+    vercel-gateway/*) WRAP="sudo -u hermes -H" ;;
+    *) WRAP="" ;;
+  esac
+  $WRAP tmux new-session -d -s "openos-run$run" "bash $REPO/run-worker.sh '$keyid' '$rundir' 2>&1 | tee $LOGDIR/run-$run-$slug.log"
   echo "$run $slug $rundir" > "$STATE"
 elif [ "$action" = "finish-last" ]; then
   read -r run slug rundir < "$STATE" 2>/dev/null || { echo "[train] no state"; exit 0; }
