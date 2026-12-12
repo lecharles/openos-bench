@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SUPERSEDED (Dec 12 07:40 PT): the canonical run-30 fire is
+# /home/hermes/openos-bench/scripts/fire-astra-sp.sh (live in tmux 8093, adds
+# clickpath.js + scrub gate). This wrapper died pre-build and must NOT be
+# re-run: it would clobber the in-flight build dir. Kept only as reference.
 # Dec 12 SPECIAL CASE (operator order): closed-frontier reference run.
 # GPT-6.3 Astra (OpenAI, announced Dec 11) through Vercel AI Gateway,
 # graded on the same v2 click-path instrument as the OSS board.
