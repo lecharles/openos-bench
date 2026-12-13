@@ -1,3 +1,5 @@
+alibaba/happywan
+alibaba/happywan-prime
 alibaba/qwen-3-14b
 alibaba/qwen-3-30b
 alibaba/qwen-3-32b
@@ -76,6 +78,7 @@ anthropic/claude-sonnet-5.5
 anthropic/claude-sonnet-5.5-batch
 assemblyai/stt-3.7
 assemblyai/tts-1
+assemblyai/tts-1.1
 assemblyai/universal-2
 baseten/bison-1
 baseten/elephant-1
@@ -91,6 +94,7 @@ bfl/flux-3-image
 bfl/flux-3-image-klein
 bfl/flux-3-video
 bfl/flux-3.1-image
+bfl/flux-3.1-video
 bfl/flux-kontext-max
 bfl/flux-kontext-pro
 bfl/flux-pro-1.0-fill
@@ -197,6 +201,8 @@ google/gemini-nano-banana-2.1
 google/gemini-nano-banana-3
 google/gemini-omni-1.2-flash
 google/gemini-omni-flash-preview
+google/gemini-transcribe-1
+google/gemini-transcribe-live-1
 google/gemma-4-26b-a4b-it
 google/gemma-4-31b-it
 google/text-embedding-005
@@ -218,6 +224,9 @@ inclusionai/ling-3.1-flash-1019
 inference-net/schematron-v2-small
 inference-net/schematron-v2-turbo
 interfaze/interfaze-beta
+inworld/inworld-stt-1
+inworld/inworld-tts-2
+inworld/inworld-tts-2-flash
 klingai/kling-v2.5-turbo-i2v
 klingai/kling-v2.5-turbo-t2v
 klingai/kling-v2.6-i2v
@@ -236,6 +245,7 @@ meta/llama-3.1-8b
 meta/llama-3.3-70b
 meta/llama-4-maverick
 meta/llama-4-scout
+meta/llama-guard-4-12b
 meta/muse-ember
 meta/muse-ember-1.1
 meta/muse-glimmer-30b
@@ -321,16 +331,9 @@ openai/gpt-4o-mini-fast
 openai/gpt-4o-mini-transcribe
 openai/gpt-4o-transcribe
 openai/gpt-5
-openai/gpt-5-batch
 openai/gpt-5-codex
-openai/gpt-5-fast
 openai/gpt-5-mini
-openai/gpt-5-mini-batch
-openai/gpt-5-mini-fast
 openai/gpt-5-nano
-openai/gpt-5-nano-batch
-openai/gpt-5-pro
-openai/gpt-5-pro-batch
 openai/gpt-5.1-codex
 openai/gpt-5.1-codex-max
 openai/gpt-5.1-codex-mini
@@ -385,6 +388,8 @@ openai/gpt-6.2-astra
 openai/gpt-6.2-astra-fast
 openai/gpt-6.2-sol
 openai/gpt-6.2-sol-fast
+openai/gpt-6.3-astra
+openai/gpt-6.3-astra-fast
 openai/gpt-image-2
 openai/gpt-image-2.5-flare
 openai/gpt-image-2.5-sunburst
@@ -404,10 +409,7 @@ openai/gpt-realtime-mini
 openai/gpt-realtime-whisper
 openai/gpt-transcribe
 openai/o1
-openai/o3
-openai/o3-fast
 openai/o3-mini
-openai/o3-pro
 openai/o4-mini
 openai/text-embedding-3-large
 openai/text-embedding-3-small
