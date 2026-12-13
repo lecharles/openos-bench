@@ -1,0 +1,52 @@
+{
+  "url": "http://localhost:3111/",
+  "when": "2026-12-13T01:01:40.236Z",
+  "checks": {
+    "boot.dom-nodes": {
+      "pass": true,
+      "detail": "nodes=385"
+    },
+    "render.non-blank": {
+      "pass": true,
+      "detail": "png=1039553B bg=rgba(0, 0, 0, 0)"
+    },
+    "shell.menubar-region": {
+      "pass": true,
+      "detail": "candidates=1"
+    },
+    "shell.dock-region": {
+      "pass": true,
+      "detail": "candidates=1"
+    },
+    "spotlight.overlay-detect": {
+      "pass": false,
+      "detail": "frame=false dom-overlay=false focused-search=false"
+    },
+    "apps.window-opens": {
+      "pass": true,
+      "detail": "4/5 unique frames"
+    },
+    "persistence.survives-reload": {
+      "pass": true,
+      "detail": "nodes 385->554"
+    },
+    "stability.page-errors": {
+      "pass": true,
+      "detail": "errors=0"
+    }
+  },
+  "screenshots": [
+    "eval/harness/results/run-11-qwen3.8-27b-fresh/00-boot.png",
+    "eval/harness/results/run-11-qwen3.8-27b-fresh/01-spotlight-attempt.png",
+    "eval/harness/results/run-11-qwen3.8-27b-fresh/02-dock-click-0.35.png",
+    "eval/harness/results/run-11-qwen3.8-27b-fresh/02-dock-click-0.5.png",
+    "eval/harness/results/run-11-qwen3.8-27b-fresh/02-dock-click-0.65.png",
+    "eval/harness/results/run-11-qwen3.8-27b-fresh/03-after-reload.png"
+  ],
+  "pageErrors": [],
+  "summary": {
+    "passed": 7,
+    "total": 8,
+    "pct": 88
+  }
+}
