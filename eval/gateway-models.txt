@@ -137,6 +137,7 @@ deepseek/deepseek-v4.1-flash
 deepseek/deepseek-v4.1-flash-1017
 deepseek/deepseek-v4.1-flash-1017-fast
 deepseek/deepseek-v4.1-flash-1017-ultrafast
+deepseek/deepseek-v4.1-flash-1214
 deepseek/deepseek-v4.1-flash-fast
 elevenlabs/eleven-flash-v2
 elevenlabs/eleven-flash-v2.5
@@ -195,6 +196,7 @@ google/gemini-4-hydrogen
 google/gemini-4-neon
 google/gemini-4-neon-fast
 google/gemini-decision-1
+google/gemini-decision-2
 google/gemini-embedding-001
 google/gemini-embedding-2
 google/gemini-nano-banana-2.1
@@ -227,6 +229,10 @@ interfaze/interfaze-beta
 inworld/inworld-stt-1
 inworld/inworld-tts-2
 inworld/inworld-tts-2-flash
+juice/juice-1
+klingai/kling-4.0
+klingai/kling-4.0-flash
+klingai/kling-image-4.0
 klingai/kling-v2.5-turbo-i2v
 klingai/kling-v2.5-turbo-t2v
 klingai/kling-v2.6-i2v
@@ -235,6 +241,7 @@ klingai/kling-v2.6-t2v
 klingai/kling-v3.0-i2v
 klingai/kling-v3.0-motion-control
 klingai/kling-v3.0-t2v
+langchain/raven-1
 liquid/d1.2
 liquid/d1.2-ultra
 liquid/d1.3-ultra
@@ -252,9 +259,7 @@ meta/muse-glimmer-30b
 meta/muse-image-1.0
 meta/muse-spark-1.1
 meta/muse-spark-1.2
-meta/muse-spark-1.2-contributor
 meta/muse-spark-1.3
-meta/muse-spark-1.3-contributor
 meta/muse-spark-open
 meta/muse-wonder-1.0
 microsoft/decision-1.1
@@ -308,6 +313,7 @@ moonshotai/kimi-k3.1-pro-highspeed
 morph/morph-v3-fast
 morph/morph-v3-large
 nace-ai/drex-max-v1.2
+nace-ai/drex-max-v2
 nvidia/nemotron-3-super-120b-a12b
 nvidia/nemotron-3-ultra-550b-a55b
 nvidia/nemotron-3.5-lightning
@@ -429,6 +435,8 @@ perplexity/pplx-embed-v1-4b
 perplexity/sonar
 quiverai/arrow-2
 quiverai/arrow-2-telos
+quiverai/arrow-2.5
+quiverai/arrow-2.5-telos
 recraft/recraft-v2
 recraft/recraft-v3
 recraft/recraft-v4
@@ -478,7 +486,7 @@ stepfun/step-3.7-flash
 stepfun/step-5
 stepfun/step-5-preview
 subquadratic/subq-savant-1.4
-subquadratic/subq-snap-1.2
+subquadratic/subq-snap-1.3
 tencent/hy-mt2-lite
 tencent/hy-mt2-plus
 tencent/hy-mt2-pro
