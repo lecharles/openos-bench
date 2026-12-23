@@ -69,6 +69,8 @@ anthropic/claude-opus-5-fast
 anthropic/claude-opus-5.5
 anthropic/claude-opus-5.5-batch
 anthropic/claude-opus-5.5-fast
+anthropic/claude-opus-5.6
+anthropic/claude-opus-5.6-batch
 anthropic/claude-sonnet-4.5
 anthropic/claude-sonnet-4.6
 anthropic/claude-sonnet-4.6-batch
@@ -76,6 +78,8 @@ anthropic/claude-sonnet-5
 anthropic/claude-sonnet-5-batch
 anthropic/claude-sonnet-5.5
 anthropic/claude-sonnet-5.5-batch
+anthropic/claude-sonnet-5.6
+anthropic/claude-sonnet-5.6-batch
 assemblyai/stt-3.7
 assemblyai/tts-1
 assemblyai/tts-1.1
@@ -107,6 +111,7 @@ bytedance/seedance-2.0-mini
 bytedance/seedance-2.5
 bytedance/seedance-2.5-flash
 bytedance/seedance-2.6
+bytedance/seedance-2.6-flash
 bytedance/seedance-v1.0-pro
 bytedance/seedance-v1.0-pro-fast
 bytedance/seedream-4.0
@@ -125,6 +130,12 @@ cohere/rerank-v4-pro
 cohere/rerank-v5-fast
 cohere/rerank-v5-pro
 convaiinnovations/laya
+deepgram/aura-2
+deepgram/flux-general-en
+deepgram/flux-general-multi
+deepgram/flux-tts
+deepgram/nova-3
+deepgram/nova-3-medical
 deepseek/deepseek-r1
 deepseek/deepseek-v3.1
 deepseek/deepseek-v3.2
@@ -140,6 +151,7 @@ deepseek/deepseek-v4.1-flash-1017-fast
 deepseek/deepseek-v4.1-flash-1017-ultrafast
 deepseek/deepseek-v4.1-flash-1214
 deepseek/deepseek-v4.1-flash-1214-fast
+deepseek/deepseek-v4.1-flash-1214-ultrafast
 deepseek/deepseek-v4.1-flash-fast
 elevenlabs/eleven-flash-v2
 elevenlabs/eleven-flash-v2.5
@@ -232,6 +244,7 @@ inference-net/schematron-v2-small
 inference-net/schematron-v2-turbo
 interfaze/interfaze-beta
 inworld/inworld-stt-1
+inworld/inworld-stt-1.5
 inworld/inworld-tts-2
 inworld/inworld-tts-2-flash
 juice/juice-1
@@ -308,8 +321,12 @@ mistral/mistral-medium-3.5
 mistral/mistral-nemo
 mistral/mistral-small
 mistral/voxtral-mini-transcribe-3
+mistral/voxtral-mini-transcribe-3.1
+mistral/voxtral-mini-transcribe-realtime-3.1
 mistral/voxtral-mini-tts-3
+mistral/voxtral-mini-tts-3.1
 mistral/voxtral-small-transcribe-3
+mistral/voxtral-small-transcribe-3.1
 mixedbread/toast-1
 modaic/mo
 moonshotai/kimi-k2.5
@@ -412,6 +429,7 @@ openai/gpt-image-2.6-flare
 openai/gpt-image-2.6-sunburst
 openai/gpt-live-1
 openai/gpt-live-1.1
+openai/gpt-live-1.2
 openai/gpt-live-transcribe
 openai/gpt-oss-120b
 openai/gpt-oss-20b
@@ -493,6 +511,7 @@ stepfun/step-3.7-flash
 stepfun/step-5
 stepfun/step-5-preview
 subquadratic/subq-savant-1.4
+subquadratic/subq-savant-1.5
 subquadratic/subq-snap-1.3
 tencent/hy-mt2-lite
 tencent/hy-mt2-plus
@@ -511,6 +530,9 @@ typesafe-ai/jev
 typesafe-ai/jev-1.13.0
 typesafe-ai/jev-1.14.0
 typesafe-ai/jev-1.16.0
+upstage/solar-mini-4.5
+upstage/solar-pro-4
+vercel/auto
 voyage/rerank-2.5
 voyage/rerank-2.5-lite
 voyage/rerank-3
