@@ -62,7 +62,6 @@ anthropic/claude-opus-4.7
 anthropic/claude-opus-4.7-batch
 anthropic/claude-opus-4.8
 anthropic/claude-opus-4.8-batch
-anthropic/claude-opus-4.8-fast
 anthropic/claude-opus-5
 anthropic/claude-opus-5-batch
 anthropic/claude-opus-5-fast
@@ -81,9 +80,12 @@ anthropic/claude-sonnet-5.5-batch
 anthropic/claude-sonnet-5.6
 anthropic/claude-sonnet-5.6-batch
 assemblyai/stt-3.7
+assemblyai/stt-3.7-realtime
+assemblyai/stt-3.7-realtime-agent
 assemblyai/tts-1
 assemblyai/tts-1.1
 assemblyai/universal-2
+assemblyai/universal-3.6-pro-realtime
 baseten/bison-1
 baseten/elephant-1
 baseten/groundhog-1
@@ -331,15 +333,15 @@ mixedbread/toast-1
 modaic/mo
 moonshotai/kimi-k2.5
 moonshotai/kimi-k2.6
-moonshotai/kimi-k2.7-code
-moonshotai/kimi-k2.7-code-highspeed
 moonshotai/kimi-k3
 moonshotai/kimi-k3-fast
 moonshotai/kimi-k3.1-pro
 moonshotai/kimi-k3.1-pro-highspeed
+moonshotai/kimi-k3.2-flash
 morph/morph-v3-fast
 morph/morph-v3-large
 nace-ai/drex-max-v2
+nace-ai/drex-max-v2.5
 nvidia/nemotron-3-super-120b-a12b
 nvidia/nemotron-3-ultra-550b-a55b
 nvidia/nemotron-3.5-lightning
@@ -520,6 +522,7 @@ tencent/hy3
 tencent/hy4
 tencent/hy4-flash
 tencent/hy4-preview
+tencent/hy4.1-flash
 thinkingmachines/inkling-2-mini
 thinkingmachines/inkling-2-small
 thinkingmachines/inkling-small
