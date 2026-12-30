@@ -168,6 +168,8 @@ elevenlabs/music-v2
 elevenlabs/music-v2.5
 elevenlabs/scribe-v2
 elevenlabs/scribe-v2-realtime
+elevenlabs/scribe-v3
+elevenlabs/scribe-v3-live
 elevenlabs/sound-effects-v2
 elorian/glimpse
 fireworks/ember-1
@@ -235,7 +237,6 @@ heygen/heygen-decision-1
 heygen/heygen-decision-1-turbo
 heygen/heygen-video-1
 humansand/ampersand-v0.1
-inception/mercury-3
 inclusionai/ling-3.0-flash
 inclusionai/ling-3.0-flash-fin
 inclusionai/ling-3.0-flash-sante
@@ -453,7 +454,6 @@ openai/whisper-1
 paperinstruments/ultramarine-1-flash
 parallel/parallel-decisions-fast
 particle/particle-1
-perplexity/pplx-decider-flash-v1.2
 perplexity/pplx-decider-flash-v1.3
 perplexity/pplx-decider-v1.2
 perplexity/pplx-decider-v1.3
